@@ -299,7 +299,8 @@ export default async function Home() {
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={urlFor(c.logo).height(76).url()}
-                  alt={c.name}
+                  // The list repeats for a seamless scroll; only the first copy is read out.
+                  alt={i < clients.length ? c.name : ""}
                   width={168}
                   height={38}
                   loading="lazy"
