@@ -13,19 +13,19 @@
     "test": "node --test --test-force-exit src/lib/solicitation.test.ts src/lib/screenEnquiry.test.ts src/lib/gateClient.test.ts src/lib/contactEnquiry.test.ts"
   },
   "dependencies": {
-    "@portabletext/react": "^8.0.1",
-    "@portabletext/types": "^4.0.2",
+    "@portabletext/react": "^8.0.2",
+    "@portabletext/types": "^4.0.3",
     "@sanity/image-url": "^2.2.0",
-    "@sanity/vision": "^6.25.0",
+    "@sanity/vision": "^6.27.0",
     "@vercel/analytics": "^2.0.1",
     "next": "16.5.0",
     "next-sanity": "^13.5.1",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "resend": "^6.34.1",
-    "sanity": "^6.25.0",
+    "sanity": "^6.27.0",
     "server-only": "^0.0.1",
-    "sharp": "^0.35.5",
+    "sharp": "^0.35.6",
     "styled-components": "^6.7.0",
     "zod": "^4.6.7"
   },
@@ -47,5 +47,8 @@
     "eslint-config-next": "16.5.0",
     "tailwindcss": "^4.3.5",
     "typescript": "~6.0.3"
+  },
+  "overrides": {
+    "ws": "8.23.1"
   }
 }
