@@ -11,6 +11,7 @@ import {
     botShapeReasons,
     checkSolicitation,
     countLinks,
+    hasNoDetails,
     isOwnerTest,
     isRandomLetterString,
     type SolicitationInput,
@@ -107,7 +108,7 @@ describe("v1 behaviour is unchanged", () => {
     it("keeps the v1 phrases first and in order, so the lists diff cleanly", () => {
         assert.deepEqual(PITCH_PHRASES.slice(0, 3), ["seo", "search engine optimisation", "search engine optimization"]);
         assert.equal(PITCH_PHRASES[17], "lead generation services");
-        assert.equal(SOLICITATION_FILTER_VERSION, "2.7.2");
+        assert.equal(SOLICITATION_FILTER_VERSION, "2.7.3");
     });
 });
 
@@ -200,7 +201,7 @@ describe("v2 lets real customers through", () => {
 });
 
 describe("v2.1 hold words (Matt, 7 Nov 2026)", () => {
-    it("is version 2.7.2", () => assert.equal(SOLICITATION_FILTER_VERSION, "2.7.2"));
+    it("is version 2.7.3", () => assert.equal(SOLICITATION_FILTER_VERSION, "2.7.3"));
 
     for (const [word, message] of [
         ["seo", "Can we chat about SEO?"],
@@ -447,13 +448,8 @@ const REAL_MESSAGES = [
     "Quote please",
     "Hi, scratched bumper, can you help?",
     "07961 217007 call me",
-    "TN2 3QR",
     "KR19 XYZ",
-    "Brakes",
     "Test. Ignore.",
-    ".",
-    "",
-    "ineedabrakecheck",
     "Hello,can you call me back please",
     "BMW 320d, KR19 XYZ, scuff on the nearside rear quarter",
     "Vehicle: VW Polo\nPanel: rear bumper\nPostcode: TN2 3QR",
@@ -461,9 +457,7 @@ const REAL_MESSAGES = [
     "Photos: https://photos.app.goo.gl/abc and https://imgur.com/xyz",
     "My email is bob@gmail.com or bob@work.co.uk, website www.bobs.co.uk",
     "Hiii, sooo sorry, can we move the booking?",
-    "Thnx",
     "brkpd rplcmnt",
-    "Ok",
     "Dw i eisiau archebu bwrdd i bedwar nos Wener",
     "Chcę zarezerwować stolik dla czterech osób w piątek",
     "Table for 4 for 张伟 on Friday please",
@@ -533,23 +527,19 @@ describe("v2.6 bot shape: real customers pass", () => {
 
     it("passes subjects from form dropdowns", () => {
         for (const subject of ["booking", "afternoon-tea", "General Enquiry", "GeneralEnquiry", "Twilight Wedding Enquiry", "christmas-dining"]) {
-            assert.deepEqual(botShapeReasons({ name: "Pat", subject, message: "Hello" }), [], subject);
+            assert.deepEqual(botShapeReasons({ name: "Pat", subject, message: "Hello there" }), [], subject);
         }
     });
 
     it("passes real dotted addresses", () => {
-        assert.deepEqual(botShapeReasons({ name: "Kate Arding", email: "kate.s.arding@gmail.com", message: "Hello" }), []);
-        assert.deepEqual(botShapeReasons({ name: "Paul Jeffrey", email: "paul.jeffrey100@btinternet.com", message: "Hello" }), []);
+        assert.deepEqual(botShapeReasons({ name: "Kate Arding", email: "kate.s.arding@gmail.com", message: "Hello there" }), []);
+        assert.deepEqual(botShapeReasons({ name: "Paul Jeffrey", email: "paul.jeffrey100@btinternet.com", message: "Hello there" }), []);
     });
 
-    it("passes an empty enquiry (callback and booking forms have no message)", () => {
-        assert.deepEqual(botShapeReasons({ name: "Pat", email: "pat@example.com" }), []);
-        assert.deepEqual(botShapeReasons({}), []);
-    });
-
-    it("passes Matt's form tests", () => {
-        assert.equal(checkSolicitation({ name: "Matt", email: "matt@boostkit.io", subject: "Test", message: "Ignore" }).blocked, false);
-        assert.equal(checkSolicitation({ name: "Matt", email: "matt@boostkit.io", message: "Test" }).blocked, false);
+    it("treats Matt's form tests as owner tests, not as rule holds", () => {
+        // From v2.7.3 a one-word message holds on the rules (bot:no-details); screenEnquiry answers owner-test first.
+        assert.equal(isOwnerTest("matt@boostkit.io"), true);
+        assert.deepEqual(checkSolicitation({ name: "Matt", email: "matt@boostkit.io", subject: "Test", message: "Ignore" }).reasons, ["bot:no-details"]);
     });
 });
 
@@ -604,7 +594,7 @@ describe("v2.6 bot shape: noise, links, script, repeated fields", () => {
     it("holds the name repeated as the message or the subject", () => {
         assert.deepEqual(botShapeReasons({ name: "Robertcrova", message: "robertcrova" }), ["bot:repeated-fields"]);
         assert.deepEqual(botShapeReasons({ name: "Robert Crova", subject: "Robert  Crova", message: "Hello" }), ["bot:repeated-fields"]);
-        assert.deepEqual(botShapeReasons({ name: "Pat", subject: "Booking", message: "Booking" }), []);
+        assert.deepEqual(botShapeReasons({ name: "Pat", subject: "Booking", message: "Booking for two" }), []);
     });
 
     it("switches every check off with botChecks: false, and one check with a key", () => {
@@ -626,7 +616,7 @@ describe("v2.7.1 placeholder text (found live through the gate, 17 Nov 2026)", (
         const message = "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.";
         assert.deepEqual(botShapeReasons({ name: "Lorem Ipsum", email: "lorem@gmail.com", message }), ["bot:placeholder"]);
         assert.equal(checkSolicitation({ name: "Pat", message, holdWords: false }).blocked, true);
-        assert.deepEqual(botShapeReasons({ name: "Pat", subject: "Dolor sit amet", message: "Hello" }), ["bot:placeholder"]);
+        assert.deepEqual(botShapeReasons({ name: "Pat", subject: "Dolor sit amet", message: "Hello there" }), ["bot:placeholder"]);
         assert.deepEqual(botShapeReasons({ name: "Lorem Ipsum", message: "Quote please" }), ["bot:placeholder"]);
     });
 
@@ -640,11 +630,11 @@ describe("v2.7.1 placeholder text (found live through the gate, 17 Nov 2026)", (
         for (const message of ["test test test", "Testing, testing, testing", "TEST TEST TEST TEST", "Sample text", "This is placeholder text", "Hello\nasdf", "Quote please\nqwerty asdf"]) {
             assert.deepEqual(botShapeReasons({ name: "Pat", message }), ["bot:placeholder"], message);
         }
-        assert.deepEqual(botShapeReasons({ name: "Pat", subject: "test test test", message: "Hello" }), ["bot:placeholder"]);
+        assert.deepEqual(botShapeReasons({ name: "Pat", subject: "test test test", message: "Hello there" }), ["bot:placeholder"]);
     });
 
     it("passes a customer who writes test once or twice", () => {
-        for (const message of ["Can you test my boiler?", "Test", "Need a gas safety test and a boiler test", "MOT test please", "Testing the alarm, can you help?", "Is the sample I left ready?", "Text me when you are free"]) {
+        for (const message of ["Can you test my boiler?", "Test please", "Need a gas safety test and a boiler test", "MOT test please", "Testing the alarm, can you help?", "Is the sample I left ready?", "Text me when you are free"]) {
             assert.deepEqual(botShapeReasons({ name: "Pat", message }), [], message);
         }
     });
@@ -670,5 +660,68 @@ describe("v2.6 owner tests (Matt, 17 Nov 2026)", () => {
         for (const email of ["x@notboostkit.io", "a@boostkit.io.evil.com", "boostkit.io@gmail.com", "matt@boostkit.co.uk", "", null, undefined, "matt"]) {
             assert.equal(isOwnerTest(email), false, String(email));
         }
+    });
+});
+
+describe("v2.7.3 no details (Matt, 7 Dec 2026)", () => {
+    // On 7 Dec 2026 one sender sent five client sites a message that was only a phone number.
+    it("holds a message that is only a phone number", () => {
+        for (const message of ["+44 7460 892826", "07460 892826", "07460892826", "(07460) 892 826"]) {
+            const result = checkSolicitation({ name: "Mark", email: "mark@gmail.com", message });
+            assert.deepEqual(result, { blocked: true, reasons: ["bot:no-details"] }, message);
+        }
+    });
+
+    it("holds a phone number with one-word answers and a postcode", () => {
+        // Sites join the other answers into the message, one per line.
+        const result = checkSolicitation({ name: "Mark", email: "mark@gmail.com", message: "07460 892826\nOther\nW1T 4TQ" });
+        assert.deepEqual(result, { blocked: true, reasons: ["bot:no-details"] });
+    });
+
+    it("holds an empty message with only a name and a phone number (callback forms too)", () => {
+        assert.deepEqual(botShapeReasons({ name: "Mark Andrew", email: "mark@gmail.com", message: "" }), ["bot:no-details"]);
+        assert.deepEqual(botShapeReasons({ name: "Mark Andrew", email: "mark@gmail.com" }), ["bot:no-details"]);
+        assert.deepEqual(botShapeReasons({ name: "Mark Andrew", message: "Mark Andrew 07460 892826" }), ["bot:no-details"]);
+        assert.deepEqual(botShapeReasons({ name: "Mark Andrew", message: "Andrew, 07460 892826, mark.andrew@gmail.com" }), ["bot:no-details"]);
+    });
+
+    it("holds one word, a full stop, a postcode or an email address on its own", () => {
+        for (const message of ["Brakes", "Other", "General", "Ok", ".", "TN2 3QR", "ineedabrakecheck", "pat@example.com", "Hi 07460 892826"]) {
+            assert.deepEqual(botShapeReasons({ name: "Pat Smith", email: "pat@example.com", message }), ["bot:no-details"], message);
+        }
+    });
+
+    it("passes an address, a short job or a question", () => {
+        for (const message of ["48 oakley drive", "24 Sunningvale Close", "ASAP please 12 Haynes Close", "Boiler broken", "Do you fix alloy wheels?", "07961 217007 call me", "KR19 XYZ", "Quote please"]) {
+            assert.deepEqual(botShapeReasons({ name: "Pat Smith", email: "pat@example.com", message }), [], message);
+            assert.equal(checkSolicitation({ name: "Pat Smith", email: "pat@example.com", message }).blocked, false, message);
+        }
+    });
+
+    it("takes out only the sender's own name, so a street with the same word still counts", () => {
+        assert.equal(hasNoDetails("Oakley Drive", "Pat Oakley"), true);
+        assert.equal(hasNoDetails("48 Oakley Drive please", "Pat Oakley"), false);
+        assert.equal(hasNoDetails("Boiler broken", ""), false);
+    });
+
+    it("does not count the subject: sites fill it with a form label", () => {
+        assert.deepEqual(botShapeReasons({ name: "Mark", subject: "Callback request", message: "07460 892826" }), ["bot:no-details"]);
+    });
+
+    it("is a bot check: botChecks false or noDetails false switches it off", () => {
+        const input = { name: "Mark", email: "mark@gmail.com", message: "+44 7460 892826" };
+        assert.deepEqual(botShapeReasons({ ...input, botChecks: false }), []);
+        assert.equal(checkSolicitation({ ...input, botChecks: false }).blocked, false);
+        assert.deepEqual(botShapeReasons({ ...input, botChecks: { noDetails: false } }), []);
+        assert.deepEqual(botShapeReasons({ ...input, botChecks: { script: false } }), ["bot:no-details"]);
+    });
+
+    it("holds in the softer filter too", () => {
+        assert.equal(checkSolicitation({ name: "Mark", message: "07460 892826", holdWords: false }).blocked, true);
+    });
+
+    it("is reported only when no other bot reason holds", () => {
+        assert.deepEqual(botShapeReasons({ name: "Pat", message: "asdf" }), ["bot:noise"]);
+        assert.deepEqual(botShapeReasons({ name: "Robertcrova", message: "robertcrova" }), ["bot:repeated-fields"]);
     });
 });

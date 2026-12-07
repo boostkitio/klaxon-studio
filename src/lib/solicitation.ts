@@ -3,7 +3,11 @@
  * Keep BLOCKED_EMAILS, BLOCKED_DOMAINS, and PITCH_PHRASES verbatim so the
  * lists can be diffed across those repos.
  *
- * Version 2.7.2 (17 Nov 2026). v2.7.2 widens `bot:placeholder` to test filler
+ * Version 2.7.3 (7 Dec 2026). v2.7.3 adds `bot:no-details`: a message that
+ * says nothing beyond contact details (fewer than two words once email
+ * addresses, phone numbers, postcodes and the sender's own name are taken
+ * out) holds, after one sender sent five client sites a message that was
+ * only a phone number and Jev passed each one. v2.7.2 (17 Nov 2026) widens `bot:placeholder` to test filler
  * ("test test test", "sample text", keyboard-mash lines) and Jev 2.1.0 holds
  * spam >= 0.5 with customer <= 0.2. v2.7.1 added `bot:placeholder` (Lorem ipsum
  * filler, found live through the central gate). v2.7 adds screenEnquiry, the one entry point:
@@ -53,7 +57,7 @@
  * that contains another listed phrase, or one clause would count twice.
  */
 
-export const SOLICITATION_FILTER_VERSION = "2.7.2";
+export const SOLICITATION_FILTER_VERSION = "2.7.3";
 
 /**
  * Any one of these, as a whole word (plural included), holds the submission
@@ -419,6 +423,11 @@ export type BotCheckOptions = {
     repeatedFields?: boolean;
     /** `bot:placeholder` (v2.7.1): Lorem ipsum filler ("lorem ipsum", "dolor sit amet", "consectetur adipiscing") anywhere. */
     placeholder?: boolean;
+    /**
+     * `bot:no-details` (v2.7.3): the message says nothing beyond contact details. Switch it off only for a form
+     * with no message by design (a wait-list sign-up), never for an enquiry or callback form.
+     */
+    noDetails?: boolean;
     /** `bot:dotted-email` + `bot:random-name` or `bot:odd-name`: a Gmail address with 3+ dots AND a random or odd-looking name. Neither holds alone. */
     dottedEmail?: boolean;
 };
@@ -435,6 +444,8 @@ export const CONSONANT_RUN_ODD = 5;
 export const CASE_SWITCHES_HOLD = 3;
 /** Dots in a Gmail address's local part that, with an odd-looking name, hold. */
 export const DOTTED_EMAIL_MIN_DOTS = 3;
+/** Fewer written words than this in the message, once contact details and the sender's name are out, holds (v2.7.3). */
+export const MIN_DETAIL_WORDS = 2;
 
 /** Common words a real enquiry almost always contains one of. Guards the multi-word gibberish check. */
 const COMMON_WORDS = new Set([
@@ -464,6 +475,9 @@ const VOWELS = "aeiouy";
 const LETTER = new RegExp("\\p{L}", "u");
 const WORD_SPLIT = new RegExp("[^\\p{L}\\p{M}]+", "u");
 const LETTER_RUN = new RegExp("[\\p{L}\\p{M}'\\u2019]+", "gu");
+/** Contact details taken out before written words are counted (v2.7.3): phone numbers and full UK postcodes. */
+const DETAIL_PHONE_PATTERN = /\+?\d[\d\s().-]{7,}\d/g;
+const DETAIL_POSTCODE_PATTERN = /\b[A-Z]{1,2}\d[A-Z\d]?\s*\d[A-Z]{2}\b/gi;
 
 /** Latin script, accented letters included (Polish, Irish, Welsh, Vietnamese and the rest). */
 function isLatinLetter(code: number): boolean {
@@ -612,6 +626,19 @@ function isOddName(name: string): boolean {
     ));
 }
 
+/**
+ * v2.7.3: true when the message says nothing beyond contact details: fewer than MIN_DETAIL_WORDS words of two or
+ * more letters once email addresses, phone numbers, full UK postcodes and the words of the sender's own name are
+ * taken out. One word on its own ("Other", "General") is a chosen option, not a detail; an address ("48 oakley
+ * drive") or "Boiler broken" is one. The subject is not counted: sites fill it with a form label or a chosen option.
+ */
+export function hasNoDetails(message: string, name: string): boolean {
+    const nameWords = new Set(letterWords(name).map((word) => word.toLowerCase()));
+    const rest = message.replace(EMAIL_PATTERN, " ").replace(DETAIL_PHONE_PATTERN, " ").replace(DETAIL_POSTCODE_PATTERN, " ");
+    const words = letterWords(rest).filter((word) => word.length >= 2 && !nameWords.has(word.toLowerCase()));
+    return words.length < MIN_DETAIL_WORDS;
+}
+
 /** Distinct links (web addresses and bare domains) in the text. Email addresses are not links. */
 export function countLinks(text: string): number {
     const withoutEmails = text.replace(EMAIL_PATTERN, " ");
@@ -661,7 +688,9 @@ function gmailDots(email: string): number {
  * `bot:random-letters`, `bot:noise`, `bot:links:N`, `bot:link-in-name`,
  * `bot:script`, `bot:mixed-script`, `bot:repeated-fields`,
  * `bot:placeholder` (v2.7.1), then `bot:dotted-email` with `bot:random-name` or `bot:odd-name` (a name never
- * holds on its own; only beside a dot-stuffed Gmail address). Empty when it looks like a person wrote it. Any
+ * holds on its own; only beside a dot-stuffed Gmail address), then `bot:no-details` (v2.7.3: the message says
+ * nothing beyond contact details, see hasNoDetails; reported only when no other reason applies). Empty when it
+ * looks like a person wrote it. Any
  * one of these holds. checkSolicitation already includes them; call this
  * only when you need the bot-shape reasons on their own.
  */
@@ -710,6 +739,10 @@ export function botShapeReasons(input: SolicitationInput): string[] {
         if (on("randomName") && isRandomName(name)) reasons.push("bot:dotted-email", "bot:random-name");
         else if (isOddName(name)) reasons.push("bot:dotted-email", "bot:odd-name");
     }
+
+    // v2.7.3 (Matt, 7 Dec 2026): a phone number, an email address or a postcode on its own is not an enquiry.
+    // Callback forms too: no exemption. Reported only when no other bot reason already holds ("asdf" is noise once).
+    if (on("noDetails") && reasons.length === 0 && hasNoDetails(message, name)) reasons.push("bot:no-details");
 
     return reasons;
 }

@@ -152,9 +152,26 @@ describe("screenEnquiry: rules and owner tests come first", () => {
         assert.equal(f.calls.length, 0);
     });
 
-    it("does not call Jev when there is no subject or message", async () => {
+    it("holds with no message and does not call Jev (v2.7.3 no details, callback forms too)", async () => {
         const f = fakeFetch(CUSTOMER);
         const { result } = await run(FULL, { name: "Pat", email: "pat@example.com" }, ON, f.impl);
+        assert.equal(result.action, "hold");
+        assert.deepEqual(result.reasons, ["bot:no-details"]);
+        assert.equal(f.calls.length, 0);
+    });
+
+    it("holds a phone-number-only message as final: Jev is not asked, even when it would say customer (v2.7.3)", async () => {
+        const f = fakeFetch(CUSTOMER);
+        const { result } = await run(FULL, { name: "Mark Andrew", email: "mark@gmail.com", message: "+44 7460 892826" }, ON, f.impl);
+        assert.equal(result.action, "hold");
+        assert.deepEqual(result.reasons, ["bot:no-details"]);
+        assert.equal(result.jev, null);
+        assert.equal(f.calls.length, 0);
+    });
+
+    it("does not call Jev when there is no subject or message and the site switched the bot checks off", async () => {
+        const f = fakeFetch(CUSTOMER);
+        const { result } = await run(FULL, { name: "Pat", email: "pat@example.com", botChecks: false }, ON, f.impl);
         assert.equal(result.action, "deliver");
         assert.equal(f.calls.length, 0);
     });
