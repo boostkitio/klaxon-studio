@@ -20,14 +20,14 @@ export const SEO_TITLES: Record<string, string> = {
   // Content types
   "branded-content": "Branded Content Production London | Klaxon Studio",
   "corporate-video": "Corporate Video Production London | Klaxon Studio",
-  "b2b-video": "B2B Video Production London | Klaxon Studio",
+  "b2b-video": "B2B Video Production Agency London | Klaxon Studio",
   documentary: "Documentary Production Company | Klaxon Studio London",
   product: "Product Video Production | Klaxon Studio London",
   sport: "Sports Video Production | Klaxon Studio London",
   "health-sector": "Healthcare Video Production | Klaxon Studio London",
   podcast: "Podcast Production Company | Klaxon Studio London",
   "social-content": "Social Media Video Production London | Klaxon Studio",
-  "explainer-video": "Explainer Video Production London | Klaxon Studio",
+  "explainer-video": "Animated Explainer Video Production London | Klaxon Studio",
   automotive: "Automotive Video Production | Klaxon Studio London",
 };
 
@@ -67,9 +67,9 @@ export const SEO_DESCRIPTIONS: Record<string, string> = {
   "branded-content":
     "Branded content and brand film production in London for automotive, FMCG, financial services, sport, hospitality, technology and charity brands.",
   "corporate-video":
-    "Corporate video production in London: internal communications, leadership messaging, culture and recruitment films, investor relations and training.",
+    "Corporate video and film production in London: internal comms, leadership messaging, culture and recruitment films, investor relations and training.",
   "b2b-video":
-    "B2B video production in London: explainer videos, case studies and testimonials, thought leadership, sales enablement and event coverage.",
+    "B2B video production agency in London: explainer videos, case studies and testimonials, thought leadership, sales enablement and event coverage.",
   documentary:
     "Documentary production in London and across the UK: brand documentaries, short films, observational and biographical films for broadcast and streaming.",
   product:
@@ -83,7 +83,45 @@ export const SEO_DESCRIPTIONS: Record<string, string> = {
   "social-content":
     "Social media video production in London: short-form video, Reels and TikTok content, campaign and always-on content, and paid social assets.",
   "explainer-video":
-    "Explainer video production in London: animated and live action explainers, motion graphics, and product, SaaS and financial services videos.",
+    "An explainer video company in London making animated and live action explainers, script first. Animated explainers typically start from around £3,000.",
   automotive:
     "Automotive video production in London: car reviews, vehicle launch films, car-to-car filming, manufacturer and press drive content, and track filming.",
+};
+
+/** Search-facing H1s. The default H1 is the short design headline
+ * ("Explainer Video."); where Search Console shows a page held back on its
+ * main phrase, the H1 carries that phrase instead. The eyebrow above then
+ * falls back to the generic label so the phrase is not said twice. */
+export const SEO_H1S: Record<string, string> = {
+  "explainer-video": "Explainer video production in London",
+  "film-crew-hire": "Film crew hire in London and across the UK",
+};
+
+/** A run of section copy: plain text, or an internal link. */
+export type SeoRun = string | { href: string; text: string };
+
+/** One extra copy section for a service page, written for the search phrase
+ * the page is near page one for. Every fact in it already appears elsewhere
+ * on the site (the page's own body and FAQs, the case study it links to). */
+export const SEO_SECTIONS: Record<string, { heading: string; paragraphs: SeoRun[][] }> = {
+  "explainer-video": {
+    heading: "An explainer video company in London",
+    paragraphs: [
+      [
+        "We're an explainer video company based in Bermondsey, London. We make explainers for technology and SaaS companies, financial services firms, healthcare organisations and B2B brands whose product or proposition needs unpacking, often as part of wider ",
+        { href: "/services/b2b-video", text: "B2B video production" },
+        ".",
+      ],
+      [
+        "Every explainer starts with the script. We agree the one thing your audience has to understand, write to it, and only then choose the format: animated explainer video production for abstract ideas, processes and products that can't easily be filmed, live action when trust and real people matter most, or a hybrid of both. Our guide to ",
+        { href: "/blog/animation-vs-live-action-explainer-video", text: "animation vs live action explainer videos" },
+        " sets out the trade-offs.",
+      ],
+      [
+        "For a sense of how we work, the ",
+        { href: "/work/aesme-instructional-video", text: "Aesme instructional series" },
+        " was a set of live action films made to be clear for a wide audience and shot to the client's own storyboards. Most explainers land between sixty seconds and two minutes, and a straightforward animated explainer typically starts from around £3,000 to £5,000.",
+      ],
+    ],
+  },
 };

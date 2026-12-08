@@ -8,7 +8,7 @@ import { services, contentTypes } from "@/lib/content";
 import { relatedServicesFor, relatedProjectsFor, relatedPostSlugsFor } from "@/lib/related";
 import { serviceSchema, faqPageSchema, breadcrumbSchema } from "@/lib/schema";
 import { ogFor } from "@/lib/site";
-import { SEO_TITLES, SEO_DESCRIPTIONS } from "@/lib/service-seo";
+import { SEO_TITLES, SEO_DESCRIPTIONS, SEO_H1S, SEO_SECTIONS } from "@/lib/service-seo";
 import { sanityFetch } from "@/sanity/lib/fetch";
 import { POST_TITLES_BY_SLUGS_QUERY } from "@/sanity/lib/queries";
 
@@ -23,7 +23,7 @@ const allServices = [...services, ...contentTypes];
  */
 const eyebrowFor = (slug: string) => {
   const seoTitle = SEO_TITLES[slug];
-  if (!seoTitle) return services.some((s) => s.slug === slug) ? "Production" : "Content";
+  if (!seoTitle || SEO_H1S[slug]) return services.some((s) => s.slug === slug) ? "Production" : "Content";
   return seoTitle.replace(/\s*\|\s*Klaxon Studio/, "").trim();
 };
 
@@ -53,6 +53,7 @@ export default async function ServiceDetailPage({
   const svc = allServices.find((s) => s.slug === slug);
   if (!svc) notFound();
 
+  const seoSection = SEO_SECTIONS[svc.slug];
   const postSlugs = relatedPostSlugsFor(svc.slug);
   // Sanity returns these in document order, so re-sort into the curated order
   // from related.ts. A slug that no longer resolves (post unpublished in the
@@ -101,7 +102,7 @@ export default async function ServiceDetailPage({
                 {eyebrowFor(svc.slug)}
               </span>
               <h1 className="font-display font-[var(--kx-dw,700)] text-[clamp(31px,4.5vw,61px)] leading-[0.99] tracking-[-0.035em]">
-                {svc.title}
+                {SEO_H1S[svc.slug] ?? svc.title}
                 <span className="text-[var(--brand)]">.</span>
               </h1>
               <p className="mt-[clamp(20px,2.6vw,28px)] max-w-[34ch] font-display font-[var(--kx-dw,700)] text-[clamp(17px,1.9vw,23px)] leading-[1.2] tracking-[-0.02em]">
@@ -143,6 +144,35 @@ export default async function ServiceDetailPage({
           </div>
         </div>
       </section>
+
+      {seoSection && (
+        <section className="pb-[clamp(40px,5vw,64px)]">
+          <div className="max-w-[1280px] mx-auto px-[clamp(20px,5vw,48px)] grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)] gap-[clamp(20px,5vw,72px)] items-start">
+            <h2 className="font-display font-[var(--kx-dw,700)] text-[clamp(22px,2.4vw,32px)] leading-[1.1] tracking-[-0.025em] max-w-[18ch]">
+              {seoSection.heading}
+            </h2>
+            <div className="min-w-0 flex flex-col gap-[22px] text-[clamp(14px,1.32vw,15.5px)] leading-[1.64] text-[var(--text-secondary)]">
+              {seoSection.paragraphs.map((runs, i) => (
+                <p key={i}>
+                  {runs.map((run, j) =>
+                    typeof run === "string" ? (
+                      run
+                    ) : (
+                      <Link
+                        key={j}
+                        href={run.href}
+                        className="text-[var(--text-primary)] underline underline-offset-[3px] decoration-[var(--brand)] hover:text-[var(--brand)] transition-colors"
+                      >
+                        {run.text}
+                      </Link>
+                    )
+                  )}
+                </p>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       <RelatedLinks
         projects={relatedProjectsFor(svc.slug)}

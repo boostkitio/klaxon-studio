@@ -24,8 +24,11 @@ const HERO_VIDEO =
 /**
  * Search Console sends "video production company london" here (not the
  * homepage). Keep the title on that query and use Bermondsey in the body.
+ * Dec 2026: "video production company in london" is the page's biggest query
+ * (104 impressions at 20.2), so the title now matches it word for word, and
+ * the H1 leads with "London video production" for the reverse word order.
  */
-const LONDON_TITLE = "Video Production Company London | Klaxon Studio";
+const LONDON_TITLE = "Video Production Company in London | Klaxon Studio";
 export const metadata = {
   ...ogFor(
     LONDON_TITLE,
@@ -109,7 +112,7 @@ export default function LondonPage() {
             <Label tone="on-dark">Klaxon Studio, Bermondsey, London</Label>
           </div>
           <h1 className="font-display font-[var(--kx-dw,700)] text-[clamp(31px,5.04vw,65px)] leading-[0.97] tracking-[-0.04em] max-w-[22ch] text-white">
-            A video production company for one of the world&apos;s{" "}
+            A London video production company for one of the world&apos;s{" "}
             <span className="whitespace-nowrap">
               <HighlightSweep bg="var(--brand)" color="#fff" trigger="page">
                 most demanding cities.
