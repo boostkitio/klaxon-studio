@@ -27,7 +27,7 @@ export const SEO_TITLES: Record<string, string> = {
   "health-sector": "Healthcare Video Production | Klaxon Studio London",
   podcast: "Podcast Production Company | Klaxon Studio London",
   "social-content": "Social Media Video Production London | Klaxon Studio",
-  "explainer-video": "Animated Explainer Video Production London | Klaxon Studio",
+  "explainer-video": "Explainer Video Production London | Klaxon Studio",
   automotive: "Automotive Video Production | Klaxon Studio London",
 };
 
