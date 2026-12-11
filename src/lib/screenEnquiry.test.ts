@@ -152,7 +152,32 @@ describe("screenEnquiry: rules and owner tests come first", () => {
         assert.equal(f.calls.length, 0);
     });
 
-    it("holds with no message and does not call Jev (v2.7.3 no details, callback forms too)", async () => {
+    it("delivers a callback request that is only a name and a number (v2.7.4, Matt 9 Dec 2026)", async () => {
+        for (const form of ["callback", "Callback request", "call-back", "Request a call", "call me back"]) {
+            const f = fakeFetch(CUSTOMER);
+            const { result } = await run(FULL, { name: "Pat Smith", phone: "07700 900123" }, ON, f.impl, { form });
+            assert.equal(result.action, "deliver", form);
+            assert.equal(f.calls.length, 0, form);
+        }
+    });
+
+    it("still holds bot-shaped and pitch callback requests (v2.7.4)", async () => {
+        const f = fakeFetch(CUSTOMER);
+        const bot = await run(FULL, { name: "Pat", message: "ZdklGrSEIEbPSeYOculkrm" }, ON, f.impl, { form: "callback" });
+        assert.equal(bot.result.action, "hold");
+        const pitch = await run(FULL, { name: "Rank1 SEO", message: "I can show you how many of your phone enquiries come from your marketing" }, ON, f.impl, { form: "callback" });
+        assert.equal(pitch.result.action, "hold");
+    });
+
+    it("does not treat other forms as callbacks (v2.7.4)", async () => {
+        for (const form of ["contact", "quote", "Call us about a quote? Contact form"]) {
+            const f = fakeFetch(CUSTOMER);
+            const { result } = await run(FULL, { name: "Pat", email: "pat@example.com" }, ON, f.impl, { form });
+            assert.equal(result.action, "hold", form);
+        }
+    });
+
+    it("holds with no message and does not call Jev (v2.7.3 no details)", async () => {
         const f = fakeFetch(CUSTOMER);
         const { result } = await run(FULL, { name: "Pat", email: "pat@example.com" }, ON, f.impl);
         assert.equal(result.action, "hold");

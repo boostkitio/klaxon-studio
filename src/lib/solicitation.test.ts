@@ -108,7 +108,7 @@ describe("v1 behaviour is unchanged", () => {
     it("keeps the v1 phrases first and in order, so the lists diff cleanly", () => {
         assert.deepEqual(PITCH_PHRASES.slice(0, 3), ["seo", "search engine optimisation", "search engine optimization"]);
         assert.equal(PITCH_PHRASES[17], "lead generation services");
-        assert.equal(SOLICITATION_FILTER_VERSION, "2.7.3");
+        assert.equal(SOLICITATION_FILTER_VERSION, "2.7.4");
     });
 });
 
@@ -201,7 +201,7 @@ describe("v2 lets real customers through", () => {
 });
 
 describe("v2.1 hold words (Matt, 7 Nov 2026)", () => {
-    it("is version 2.7.3", () => assert.equal(SOLICITATION_FILTER_VERSION, "2.7.3"));
+    it("is version 2.7.4", () => assert.equal(SOLICITATION_FILTER_VERSION, "2.7.4"));
 
     for (const [word, message] of [
         ["seo", "Can we chat about SEO?"],

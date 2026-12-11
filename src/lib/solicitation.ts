@@ -3,7 +3,11 @@
  * Keep BLOCKED_EMAILS, BLOCKED_DOMAINS, and PITCH_PHRASES verbatim so the
  * lists can be diffed across those repos.
  *
- * Version 2.7.3 (7 Dec 2026). v2.7.3 adds `bot:no-details`: a message that
+ * Version 2.7.4 (9 Dec 2026). v2.7.4 exempts callback forms from
+ * `bot:no-details` (`isCallbackForm`): a callback request is only a name and
+ * a number by design, and v2.7.3 held every one (Matt, 9 Dec 2026). The other
+ * bot checks, the pitch rules and the gate's many-sites sender rule still
+ * apply to them. v2.7.3 (7 Dec 2026) adds `bot:no-details`: a message that
  * says nothing beyond contact details (fewer than two words once email
  * addresses, phone numbers, postcodes and the sender's own name are taken
  * out) holds, after one sender sent five client sites a message that was
@@ -57,7 +61,7 @@
  * that contains another listed phrase, or one clause would count twice.
  */
 
-export const SOLICITATION_FILTER_VERSION = "2.7.3";
+export const SOLICITATION_FILTER_VERSION = "2.7.4";
 
 /**
  * Any one of these, as a whole word (plural included), holds the submission
@@ -425,7 +429,8 @@ export type BotCheckOptions = {
     placeholder?: boolean;
     /**
      * `bot:no-details` (v2.7.3): the message says nothing beyond contact details. Switch it off only for a form
-     * with no message by design (a wait-list sign-up), never for an enquiry or callback form.
+     * with no message by design (a wait-list sign-up), never for an enquiry form. `screenEnquiry` switches it off
+     * itself for a callback form (v2.7.4, `isCallbackForm`).
      */
     noDetails?: boolean;
     /** `bot:dotted-email` + `bot:random-name` or `bot:odd-name`: a Gmail address with 3+ dots AND a random or odd-looking name. Neither holds alone. */
@@ -741,7 +746,7 @@ export function botShapeReasons(input: SolicitationInput): string[] {
     }
 
     // v2.7.3 (Matt, 7 Dec 2026): a phone number, an email address or a postcode on its own is not an enquiry.
-    // Callback forms too: no exemption. Reported only when no other bot reason already holds ("asdf" is noise once).
+    // Callback forms are exempt from v2.7.4: `screenEnquiry` switches this check off for them. Reported only when no other bot reason already holds ("asdf" is noise once).
     if (on("noDetails") && reasons.length === 0 && hasNoDetails(message, name)) reasons.push("bot:no-details");
 
     return reasons;
@@ -1115,11 +1120,23 @@ function jevReason(verdict: JevVerdict, answer: JevAnswer): string {
 }
 
 /**
+ * v2.7.4 (Matt, 9 Dec 2026): a form named as a callback request ("callback", "call back", "request a call",
+ * "call me back"). Its submissions are a name and a number by design, so `bot:no-details` never applies to them.
+ */
+export function isCallbackForm(form: string | null | undefined): boolean {
+    return /\bcall[\s_-]?backs?\b|\brequest[\s_-]+(?:a[\s_-]+)?call\b|\bcall[\s_-]+me\b/i.test(form ?? "");
+}
+
+/**
  * Screen one form submission. The only function a site or the central gate
  * needs. Never throws: on any unexpected error it returns the rules' verdict.
  */
 export async function screenEnquiry(options: ScreenOptions): Promise<ScreenResult> {
-    const { site, form, input } = options;
+    const { site, form } = options;
+    const input: ScreenOptions["input"] =
+        isCallbackForm(form) && options.input.botChecks !== false
+            ? { ...options.input, botChecks: { ...(options.input.botChecks ?? {}), noDetails: false } }
+            : options.input;
     const check = options.check ?? checkSolicitation;
 
     if (isOwnerTest(input.email)) return { action: "owner-test", blocked: true, reasons: ["owner-test"], jev: null };
