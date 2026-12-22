@@ -15,6 +15,8 @@ export default function Header() {
   const [moreOpenForPath, setMoreOpenForPath] = useState<string | null>(null);
   const [mobileOpenForPath, setMobileOpenForPath] = useState<string | null>(null);
   const moreRef = useRef<HTMLDivElement>(null);
+  const moreButtonRef = useRef<HTMLButtonElement>(null);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
   const moreOpen = moreOpenForPath === pathname;
   const mobileOpen = mobileOpenForPath === pathname;
 
@@ -32,6 +34,18 @@ export default function Header() {
     document.addEventListener("click", onClick);
     return () => document.removeEventListener("click", onClick);
   }, []);
+
+  useEffect(() => {
+    if (!moreOpen && !mobileOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      (mobileOpen ? menuButtonRef : moreButtonRef).current?.focus();
+      setMoreOpenForPath(null);
+      setMobileOpenForPath(null);
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [moreOpen, mobileOpen]);
 
   useEffect(() => {
     document.body.style.overflow = mobileOpen ? "hidden" : "";
@@ -54,7 +68,17 @@ export default function Header() {
   };
 
   return (
-    <header className="sticky top-0 z-50">
+    <header
+      className="sticky top-0 z-50"
+      // Following any header link closes the menus. The open state is remembered
+      // by path, so without this a menu stayed open when the link was the current
+      // page, and reopened by itself on coming back to the page it was opened on.
+      onClick={(e) => {
+        if (!(e.target as Element).closest("a")) return;
+        setMoreOpenForPath(null);
+        setMobileOpenForPath(null);
+      }}
+    >
       <div className="transition-colors duration-300 border-b" style={barStyle}>
         <div className="max-w-[1280px] mx-auto px-[clamp(20px,5vw,48px)] h-[84px] grid grid-cols-[1fr_auto_1fr] items-center gap-4">
           <div className="justify-self-start flex items-center">
@@ -100,6 +124,7 @@ export default function Header() {
 
             <div ref={moreRef} className="hidden lg:inline-flex relative items-center">
               <button
+                ref={moreButtonRef}
                 type="button"
                 onClick={() => setMoreOpenForPath((current) => (current === pathname ? null : pathname))}
                 aria-expanded={moreOpen}
@@ -144,6 +169,7 @@ export default function Header() {
             </Link>
 
             <button
+              ref={menuButtonRef}
               onClick={() => setMobileOpenForPath((current) => (current === pathname ? null : pathname))}
               aria-label={mobileOpen ? "Close menu" : "Open menu"}
               aria-expanded={mobileOpen}

@@ -81,7 +81,7 @@ export default function SustainabilityPage() {
                 className="grid grid-cols-1 sm:grid-cols-[minmax(140px,240px)_1fr] gap-[clamp(16px,3vw,48px)] py-[clamp(28px,3.4vw,40px)] border-b border-[var(--border-subtle)]"
               >
                 <div className="flex items-baseline gap-[12px]">
-                  <span className="font-mono font-medium text-[12px] tracking-[0.08em] text-[var(--brand)]">{pillar.num}</span>
+                  <span className="font-mono font-medium text-[12px] tracking-[0.08em] text-[var(--text-brand)]">{pillar.num}</span>
                   <h2 className="font-display font-[var(--kx-dw,700)] text-[clamp(19px,1.9vw,24px)] leading-[1.14] tracking-[-0.02em] m-0">
                     {pillar.title}
                   </h2>

@@ -76,6 +76,22 @@ body {
   }
 }
 
+.kx-marquee {
+  animation: kx-marquee 64s linear infinite;
+}
+
+/* Reduced motion: no scrolling, so wrap the logos (one copy of the list, the
+   repeat is hidden in the markup) rather than cut most of them off. */
+@media (prefers-reduced-motion: reduce) {
+  .kx-marquee {
+    animation: none;
+    width: auto;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding-inline: clamp(20px, 5vw, 48px);
+  }
+}
+
 /* HighlightWipe (components/ScrollHighlight.tsx): the second, `to`-coloured
    copy of the text that wipes across the first. Generated content keeps the
    words out of the HTML; the "/ ''" alt text keeps screen readers from

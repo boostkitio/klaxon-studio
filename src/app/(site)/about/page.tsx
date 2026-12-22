@@ -89,6 +89,7 @@ export default function AboutPage() {
                 <div key={f.id} className="bg-[var(--kx-page,#ECEBE9)]">
                   <button
                     onClick={() => setOpen(isOpen ? -1 : i)}
+                    aria-expanded={isOpen}
                     className="w-full relative overflow-hidden bg-[#1A1A1A] block text-left border-0 p-0 cursor-pointer transition-[aspect-ratio] duration-300 ease-[cubic-bezier(.16,1,.3,1)]"
                     style={{ aspectRatio: isOpen ? "4 / 5" : "4 / 3" }}
                   >
@@ -116,7 +117,7 @@ export default function AboutPage() {
                     className="grid transition-[grid-template-rows] duration-300 ease-[cubic-bezier(.16,1,.3,1)]"
                     style={{ gridTemplateRows: isOpen ? "1fr" : "0fr" }}
                   >
-                    <div className="overflow-hidden">
+                    <div className="overflow-hidden" inert={!isOpen}>
                       <div className="p-[20px] flex flex-col gap-[12px] text-[14px] leading-[1.55] text-[var(--text-secondary)]">
                         {f.bio.map((para, j) => (
                           <p key={j}>{para}</p>
@@ -188,16 +189,20 @@ export default function AboutPage() {
                       </div>
                     </>
                   )}
-                  <span
-                    aria-label={isOpen ? `Close ${f.name}'s bio` : `Open ${f.name}'s bio`}
-                    className="absolute top-[16px] right-[16px] z-[4] inline-flex items-center justify-center w-[30px] h-[30px] bg-white/10 text-white transition-transform duration-200 pointer-events-none"
+                  {/* No onClick of its own: the click bubbles to the tile, so the
+                      whole tile stays clickable and the keyboard gets a real button. */}
+                  <button
+                    type="button"
+                    aria-expanded={isOpen}
+                    aria-label={`${f.name}'s bio`}
+                    className="absolute top-[16px] right-[16px] z-[4] inline-flex items-center justify-center w-[30px] h-[30px] p-0 border-0 cursor-pointer bg-white/10 text-white transition-transform duration-200"
                     style={{ transform: isOpen ? "rotate(45deg)" : "rotate(0deg)" }}
                   >
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="square">
                       <path d="M12 4v16" />
                       <path d="M4 12h16" />
                     </svg>
-                  </span>
+                  </button>
                 </div>
               );
             })}
@@ -247,7 +252,7 @@ export default function AboutPage() {
             we make&hellip;
             <br />
             <br />
-            <HighlightSweep bg="var(--brand)" color="#fff" trigger="element" className="whitespace-nowrap">
+            <HighlightSweep bg="var(--brand)" color="#fff" trigger="element" className="sm:whitespace-nowrap">
               Films that demand attention.
             </HighlightSweep>
           </p>

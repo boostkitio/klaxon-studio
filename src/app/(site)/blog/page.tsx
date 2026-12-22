@@ -70,7 +70,7 @@ export default async function BlogIndexPage() {
                 <p className="mb-[18px] text-[clamp(14px,1.3vw,15px)] leading-[1.55] text-[var(--text-secondary)]">
                   {post.metaDesc}
                 </p>
-                <span className="mt-auto inline-flex items-center gap-[9px] font-mono font-medium text-[11px] tracking-[0.12em] uppercase text-[var(--brand)]">
+                <span className="mt-auto inline-flex items-center gap-[9px] font-mono font-medium text-[11px] tracking-[0.12em] uppercase text-[var(--text-brand)]">
                   Read
                   <svg
                     width="16"

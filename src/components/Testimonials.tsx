@@ -18,16 +18,20 @@ const slides = [testimonials[count - 1], ...testimonials, testimonials[0]];
 export default function Testimonials() {
   const [index, setIndex] = useState(1);
   const [animate, setAnimate] = useState(true);
+  const [paused, setPaused] = useState(false);
   const realIndex = ((index - 1) % count + count) % count;
   const theme = themes[realIndex % themes.length];
 
+  // Reviews move on by themselves unless the visitor is reading (pointer over),
+  // using the controls, or has asked for reduced motion.
   useEffect(() => {
+    if (paused || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const timer = setInterval(() => {
       setAnimate(true);
       setIndex((i) => i + 1);
     }, 5500);
     return () => clearInterval(timer);
-  }, []);
+  }, [paused]);
 
   useEffect(() => {
     if (index >= 1 && index <= count) return;
@@ -46,7 +50,9 @@ export default function Testimonials() {
 
   const step = (delta: number) => {
     setAnimate(true);
-    setIndex((i) => i + delta);
+    // Already on a clone: wait for the snap, or fast clicks run off the end of
+    // the track and leave an empty panel.
+    setIndex((i) => (i < 1 || i > count ? i : i + delta));
   };
   const goto = (i: number) => {
     setAnimate(true);
@@ -54,9 +60,15 @@ export default function Testimonials() {
   };
 
   return (
-    <section className="relative overflow-hidden">
+    <section
+      className="relative overflow-hidden"
+      onPointerEnter={(e) => e.pointerType === "mouse" && setPaused(true)}
+      onPointerLeave={(e) => e.pointerType === "mouse" && setPaused(false)}
+      onFocus={() => setPaused(true)}
+      onBlur={() => setPaused(false)}
+    >
       <div
-        className={`flex w-full ${animate ? "transition-transform duration-500 ease-[cubic-bezier(.16,1,.3,1)]" : ""}`}
+        className={`flex w-full ${animate ? "transition-transform duration-500 ease-[cubic-bezier(.16,1,.3,1)] motion-reduce:transition-none" : ""}`}
         style={{ transform: `translateX(-${index * 100}%)` }}
       >
         {slides.map((t, i) => {
@@ -65,6 +77,7 @@ export default function Testimonials() {
           return (
             <div
               key={i}
+              aria-hidden={i !== index}
               className="flex-none w-full box-border pt-[clamp(36px,5.5vw,72px)] px-[clamp(20px,5vw,48px)] pb-[clamp(52px,7.5vw,96px)]"
               style={{ background: th.bg }}
             >

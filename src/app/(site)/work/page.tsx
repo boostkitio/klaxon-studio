@@ -43,6 +43,7 @@ export default function WorkPage() {
                     <button
                       key={f}
                       onClick={() => setFilter(f)}
+                      aria-pressed={active}
                       className="whitespace-nowrap px-[14px] py-[8px] font-mono font-medium text-[11px] tracking-[0.1em] uppercase cursor-pointer transition-colors"
                       style={
                         active
@@ -69,7 +70,7 @@ export default function WorkPage() {
 
       <section className="pt-[clamp(36px,4.5vw,56px)] pb-[clamp(72px,10vw,120px)]">
         <div className="max-w-[1280px] mx-auto px-[clamp(20px,5vw,48px)]">
-          <div className="grid gap-[clamp(8px,1vw,14px)]" style={{ gridTemplateColumns: "repeat(auto-fill,minmax(380px,1fr))" }}>
+          <div className="grid gap-[clamp(8px,1vw,14px)]" style={{ gridTemplateColumns: "repeat(auto-fill,minmax(min(380px,100%),1fr))" }}>
             {filtered.map((p) => (
               <Link key={p.id} href={p.href} className="group relative aspect-video overflow-hidden bg-[#1A1A1A] cursor-pointer">
                 <ProjectMedia project={p} />

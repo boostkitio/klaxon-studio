@@ -76,6 +76,8 @@ export default function ContactPage() {
       {/* LIGHT FORM BAND */}
       <section className="bg-[var(--surface-page)] text-[#1A1A1A] py-[clamp(64px,8vw,120px)]">
         <div className="max-w-[1280px] mx-auto px-[clamp(20px,5vw,48px)]">
+          {/* The length and email limits mirror ContactSchema in lib/contactEnquiry.ts,
+              so the browser explains a short answer instead of the API refusing it. */}
           <form onSubmit={onSubmit} className="w-full flex flex-col gap-[clamp(26px,3vw,38px)]">
             <div className="grid gap-[clamp(26px,3vw,38px)]" style={{ gridTemplateColumns: "repeat(auto-fit,minmax(180px,1fr))" }}>
               <div className="flex flex-col gap-[10px]">
@@ -86,7 +88,10 @@ export default function ContactPage() {
                   id="name"
                   name="name"
                   type="text"
+                  autoComplete="name"
                   required
+                  minLength={2}
+                  maxLength={120}
                   placeholder="Jane Smith"
                   className="py-[11px] px-[2px] bg-transparent border-0 border-b border-[var(--border-subtle)] font-body text-[clamp(15px,1.5vw,17px)] text-[#1A1A1A] outline-none focus:border-[var(--brand)] transition-colors"
                 />
@@ -99,7 +104,9 @@ export default function ContactPage() {
                   id="email"
                   name="email"
                   type="email"
+                  autoComplete="email"
                   required
+                  pattern="[^@\s]+@[^@\s]+\.[^@\s]+"
                   placeholder="jane@company.com"
                   className="py-[11px] px-[2px] bg-transparent border-0 border-b border-[var(--border-subtle)] font-body text-[clamp(15px,1.5vw,17px)] text-[#1A1A1A] outline-none focus:border-[var(--brand)] transition-colors"
                 />
@@ -113,6 +120,8 @@ export default function ContactPage() {
                 id="company"
                 name="company"
                 type="text"
+                autoComplete="organization"
+                maxLength={200}
                 placeholder="Where you're from"
                 className="py-[11px] px-[2px] bg-transparent border-0 border-b border-[var(--border-subtle)] font-body text-[clamp(15px,1.5vw,17px)] text-[#1A1A1A] outline-none focus:border-[var(--brand)] transition-colors"
               />
@@ -126,6 +135,8 @@ export default function ContactPage() {
                 name="brief"
                 rows={4}
                 required
+                minLength={10}
+                maxLength={5000}
                 placeholder="Tell us what you've got in mind…"
                 className="py-[11px] px-[2px] bg-transparent border-0 border-b border-[var(--border-subtle)] font-body text-[clamp(15px,1.5vw,17px)] leading-[1.55] text-[#1A1A1A] outline-none focus:border-[var(--brand)] transition-colors resize-y"
               />
@@ -144,7 +155,10 @@ export default function ContactPage() {
               >
                 {state === "sending" ? "Sending…" : state === "sent" ? "Sent, thank you" : "Send it over"}
               </Button>
-              <span className="font-mono font-medium text-[10px] tracking-[0.12em] uppercase text-[var(--text-muted)]">
+              <span
+                role="status"
+                className="font-mono font-medium text-[10px] tracking-[0.12em] uppercase text-[var(--text-muted)]"
+              >
                 {state === "error"
                   ? "Something went wrong. Please email us direct at hello@klaxon.studio"
                   : state === "sent"

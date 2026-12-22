@@ -73,7 +73,8 @@ function ServiceTileGrid({ items, trailingTile }: { items: ServiceDetail[]; trai
             className="grid transition-[grid-template-rows] duration-500"
             style={{ gridTemplateRows: expanded ? "1fr" : "0fr" }}
           >
-            <div className="overflow-hidden">
+            {/* Collapsed tiles are only squashed to zero height, so keep Tab out of them. */}
+            <div className="overflow-hidden" inert={!expanded}>
               <div className="grid grid-cols-4 gap-[10px] pt-[10px] max-md:grid-cols-2">
                 {extra.map((s) => (
                   <Tile key={s.slug} s={s} />
@@ -85,6 +86,7 @@ function ServiceTileGrid({ items, trailingTile }: { items: ServiceDetail[]; trai
           <div className="mt-[clamp(20px,2.4vw,28px)]">
             <button
               onClick={() => setExpanded((v) => !v)}
+              aria-expanded={expanded}
               className="inline-flex items-center justify-center gap-[10px] px-[22px] py-[13px] bg-transparent text-[var(--brand)] border border-[var(--brand)] font-mono font-medium text-[12px] tracking-[0.12em] uppercase whitespace-nowrap cursor-pointer transition-colors hover:bg-[var(--brand)] hover:text-white"
             >
               {expanded ? "See less" : "See more"}

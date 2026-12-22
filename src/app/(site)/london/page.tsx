@@ -140,7 +140,7 @@ export default function LondonPage() {
         <a
           href="#showreel"
           aria-label="Scroll to showreel"
-          className="absolute left-1/2 bottom-[clamp(18px,2.4vw,28px)] -translate-x-1/2 z-10 text-white/70 hover:text-white transition-colors motion-safe:animate-bounce"
+          className="hidden md:inline-flex items-center justify-center min-w-11 min-h-11 absolute left-1/2 bottom-[clamp(12px,1.8vw,20px)] -translate-x-1/2 z-10 text-white hover:text-white transition-colors motion-safe:animate-bounce"
         >
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
             <path d="M12 4v15" />
@@ -158,7 +158,7 @@ export default function LondonPage() {
               poster={SHOWREEL_POSTER}
               posterSrcSet={vimeoPosterSrcSet(SHOWREEL_POSTER)}
               sizes="100vw"
-              title="Klaxon-Showreel-Master-24-LR"
+              title="Klaxon Studio showreel 2026"
               priority={false}
             />
             <span className="absolute left-[clamp(16px,2.4vw,28px)] top-[clamp(16px,2.4vw,28px)] font-mono font-medium text-[11px] tracking-[0.12em] uppercase text-white pointer-events-none [text-shadow:0_1px_4px_rgba(0,0,0,0.6)]">
@@ -174,7 +174,7 @@ export default function LondonPage() {
           style={{ gridTemplateColumns: "repeat(auto-fit,minmax(300px,1fr))" }}
         >
           <div className="relative self-stretch w-full overflow-hidden bg-[#1A1A1A] min-h-[320px]">
-            <Image src="/uploads/WhatsApp Image 2026-07-10 at 11.57.29 (1).webp" alt="London production still" fill sizes="50vw" className="object-cover" />
+            <Image src="/uploads/WhatsApp Image 2026-07-10 at 11.57.29 (1).webp" alt="London production still" fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
           </div>
           <div className="flex flex-col gap-[22px] text-[clamp(14px,1.32vw,15.5px)] leading-[1.64] text-[var(--text-secondary)]">
             <h2 className={columnLabel}>
