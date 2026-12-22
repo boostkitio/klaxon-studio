@@ -18,6 +18,8 @@ import { z } from "zod";
 // @ts-expect-error: node --test needs the .ts extension (tsc does not allow it here)
 import { gateEnquiry } from "./gateClient.ts";
 // @ts-expect-error: node --test needs the .ts extension (tsc does not allow it here)
+import { reasonKinds } from "./safeLog.ts";
+// @ts-expect-error: node --test needs the .ts extension (tsc does not allow it here)
 import { isOwnerTest, screenEnquiry, SOLICITATION_FILTER_VERSION } from "./solicitation.ts";
 
 export const SITE_ORIGIN = "https://klaxon.studio";
@@ -247,7 +249,7 @@ export async function screen(e: Enquiry): Promise<"deliver" | "handled"> {
       return "deliver";
     }
   }
-  console.warn("[contact] Held an enquiry locally:", { reasons: outcome.reasons });
+  console.warn("[contact] Held an enquiry locally:", { reasons: reasonKinds(outcome.reasons) });
   return "handled";
 }
 
