@@ -80,15 +80,10 @@ body {
   animation: kx-marquee 64s linear infinite;
 }
 
-/* Reduced motion: no scrolling, so wrap the logos (one copy of the list, the
-   repeat is hidden in the markup) rather than cut most of them off. */
+/* Reduced motion: the strip stays still and its wrapper scrolls by hand. */
 @media (prefers-reduced-motion: reduce) {
   .kx-marquee {
     animation: none;
-    width: auto;
-    flex-wrap: wrap;
-    justify-content: center;
-    padding-inline: clamp(20px, 5vw, 48px);
   }
 }
 

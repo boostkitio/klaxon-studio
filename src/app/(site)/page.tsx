@@ -292,7 +292,7 @@ export default async function Home() {
         </div>
 
         {/* CLIENT MARQUEE */}
-        <div className="mt-[clamp(48px,6vw,80px)] bg-[var(--brand)] py-[clamp(26px,3.4vw,34px)] overflow-hidden">
+        <div className="mt-[clamp(48px,6vw,80px)] bg-[var(--brand)] py-[clamp(26px,3.4vw,34px)] overflow-hidden motion-reduce:overflow-x-auto">
           <div className="kx-marquee flex w-max items-center gap-[clamp(20px,2.6vw,34px)]">
             {clientsLoop.map((c, i) => (
               <span key={i} className={`inline-flex items-center whitespace-nowrap ${i < clients.length ? "" : "motion-reduce:hidden"}`}>

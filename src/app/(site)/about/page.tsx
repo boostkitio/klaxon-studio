@@ -195,10 +195,19 @@ export default function AboutPage() {
                     type="button"
                     aria-expanded={isOpen}
                     aria-label={`${f.name}'s bio`}
-                    className="absolute top-[16px] right-[16px] z-[4] inline-flex items-center justify-center w-[30px] h-[30px] p-0 border-0 cursor-pointer bg-white/10 text-white transition-transform duration-200"
-                    style={{ transform: isOpen ? "rotate(45deg)" : "rotate(0deg)" }}
+                    className="absolute top-[16px] right-[16px] z-[4] inline-flex items-center justify-center w-[30px] h-[30px] p-0 border-0 cursor-pointer bg-white/10 text-white"
                   >
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="square">
+                    <svg
+                      className="transition-transform duration-200"
+                      style={{ transform: isOpen ? "rotate(45deg)" : "rotate(0deg)" }}
+                      width="14"
+                      height="14"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.75"
+                      strokeLinecap="square"
+                    >
                       <path d="M12 4v16" />
                       <path d="M4 12h16" />
                     </svg>
