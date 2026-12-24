@@ -3,8 +3,47 @@
 import { useState, type FormEvent } from "react";
 import { Button } from "@/components/ui/Button";
 import { HighlightWipe } from "@/components/ScrollHighlight";
-import { contactRows } from "@/lib/content";
+import { contactRows, budgetBands, timingOptions } from "@/lib/content";
 import { gaEvent } from "@/lib/analytics";
+
+/** An optional pick-one question, styled like the text boxes around it. */
+function OptionalSelect({ id, label, options }: { id: string; label: string; options: string[] }) {
+  return (
+    <div className="flex flex-col gap-[10px]">
+      <label htmlFor={id} className="font-mono font-medium text-[10px] tracking-[0.14em] uppercase text-[var(--text-muted)]">
+        {label}
+      </label>
+      <div className="relative">
+        <select
+          id={id}
+          name={id}
+          defaultValue=""
+          className="w-full appearance-none py-[11px] pl-[2px] pr-[28px] rounded-none bg-transparent border-0 border-b border-[var(--border-subtle)] font-body text-[clamp(15px,1.5vw,17px)] text-[#1A1A1A] cursor-pointer outline-none focus:border-[var(--brand)] transition-colors"
+        >
+          <option value="">Choose one</option>
+          {options.map((o) => (
+            <option key={o} value={o}>
+              {o}
+            </option>
+          ))}
+        </select>
+        <svg
+          aria-hidden="true"
+          width="14"
+          height="14"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.75"
+          strokeLinecap="square"
+          className="absolute right-[4px] top-1/2 -translate-y-1/2 pointer-events-none"
+        >
+          <path d="M5 9l7 7 7-7" />
+        </svg>
+      </div>
+    </div>
+  );
+}
 
 type FormState = "idle" | "sending" | "sent" | "error";
 
@@ -25,6 +64,8 @@ export default function ContactPage() {
           email: fd.get("email") ?? "",
           company: fd.get("company") ?? "",
           brief: fd.get("brief") ?? "",
+          budget: fd.get("budget") ?? "",
+          timing: fd.get("timing") ?? "",
           website: fd.get("website") ?? "",
         }),
       });
@@ -140,6 +181,10 @@ export default function ContactPage() {
                 placeholder="Tell us what you've got in mind…"
                 className="py-[11px] px-[2px] bg-transparent border-0 border-b border-[var(--border-subtle)] font-body text-[clamp(15px,1.5vw,17px)] leading-[1.55] text-[#1A1A1A] outline-none focus:border-[var(--brand)] transition-colors resize-y"
               />
+            </div>
+            <div className="grid gap-[clamp(26px,3vw,38px)]" style={{ gridTemplateColumns: "repeat(auto-fit,minmax(min(260px,100%),1fr))" }}>
+              <OptionalSelect id="budget" label="Rough budget (optional)" options={budgetBands} />
+              <OptionalSelect id="timing" label="When do you need it? (optional)" options={timingOptions} />
             </div>
             {/* Honeypot — hidden from real users, catches naive bots */}
             <div aria-hidden="true" className="absolute -left-[9999px] top-auto w-px h-px overflow-hidden">

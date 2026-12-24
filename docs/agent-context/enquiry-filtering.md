@@ -27,6 +27,12 @@ straight to the studio by Resend with only a honeypot and a rate limit.
 hold words are off (`holdWords: false`, here and in the gate settings). Pitches,
 known pitchers, bot shapes and Jev's junk and pitch verdicts are still held.
 
+## Budget and timing
+
+The form has two optional choices, "Rough budget" and "When do you need it?". When chosen they
+go in the studio's email, the gate's `fields`, the held notice and the release link. Left blank,
+every message is exactly as it was without them.
+
 ## Release
 
 `/api/contact/release?token=...`: GET shows a confirmation page and sends nothing;

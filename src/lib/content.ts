@@ -903,6 +903,11 @@ export const testimonials: Testimonial[] = [
 
 // ── Contact ──
 
+/** Contact form choices. Every figure is one already published on the site (the
+ * corporate video cost FAQ), so these bands add no new prices. */
+export const budgetBands = ["Under £5,000", "£5,000 to £8,000", "£8,000 to £20,000", "£20,000 to £50,000", "Over £50,000", "Not sure yet"];
+export const timingOptions = ["As soon as possible", "In the next month", "In 1 to 3 months", "In more than 3 months", "Not sure yet"];
+
 export const contactRows: ContactRow[] = [
       { label: "Email", value: "hello@klaxon.studio", href: "mailto:hello@klaxon.studio", target: "_self" },
       { label: "Phone", value: "+44 (0) 208 0580 669", href: "tel:+442080580669", target: "_self" },

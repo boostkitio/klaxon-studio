@@ -127,6 +127,65 @@ describe("contact form and the enquiry gate", () => {
   });
 });
 
+describe("budget and timing", () => {
+  const chosen = { ...clean, budget: "£8,000 to £20,000", timing: "In 1 to 3 months" };
+  const studioEmail = () => String(calls.find((c) => c.url === RESEND && c.body.to === CLIENT)?.body.text);
+  const before = "Name: Jo Bloggs\nEmail: jo.bloggs@example.co.uk\nCompany: Acme\n\nWe need a 30 second advert for our spring launch.\n\n--\nSent from the klaxon.studio contact form";
+
+  it("both reach the studio's email and the gate", async () => {
+    respond = answer("deliver");
+    const res = await handleContact(post(chosen));
+    assert.deepEqual(await res.json(), { ok: true });
+    assert.equal(studioEmail(), before.replace("Company: Acme\n", "Company: Acme\nBudget: £8,000 to £20,000\nNeeded: In 1 to 3 months\n"));
+    assert.deepEqual(calls[0].body.fields, { company: "Acme", budget: "£8,000 to £20,000", timing: "In 1 to 3 months" });
+    assert.equal(calls[0].body.message, clean.brief);
+  });
+
+  it("left blank or missing: the email and the gate request are exactly as before", async () => {
+    for (const body of [clean, { ...clean, budget: "", timing: "" }]) {
+      calls = [];
+      respond = answer("deliver");
+      await handleContact(post(body));
+      assert.equal(studioEmail(), before);
+      assert.deepEqual(calls[0].body.fields, { company: "Acme" });
+    }
+  });
+
+  it("one without the other adds only that line", async () => {
+    respond = answer("deliver");
+    await handleContact(post({ ...clean, timing: "Not sure yet" }));
+    assert.equal(studioEmail(), before.replace("Company: Acme\n", "Company: Acme\nNeeded: Not sure yet\n"));
+  });
+
+  it("a held enquiry shows them to Matt and still has them when released", async () => {
+    respond = async (url) => (url.startsWith(GATE) ? new Response("boom", { status: 500 }) : new Response("{}", { status: 200 }));
+    await handleContact(post({ ...junk, budget: "Under £5,000", timing: "As soon as possible" }));
+    const held = calls.find((c) => c.url === HELD)!;
+    assert.equal(held.body.message, `Budget: Under £5,000\nNeeded: As soon as possible\n\n${junk.brief}`);
+    assert.match(String(calls.find((c) => c.url === RESEND)!.body.text), /Budget: Under £5,000\nNeeded: As soon as possible/);
+    calls = [];
+    const page = await handleRelease(new Request(String(held.body.releaseUrl)), false);
+    assert.match(await page.text(), /Under £5,000/);
+    await handleRelease(new Request(String(held.body.releaseUrl), { method: "POST" }), true);
+    assert.match(studioEmail(), /Budget: Under £5,000\nNeeded: As soon as possible/);
+  });
+
+  it("a held enquiry without them reads as before, and its release page has no empty rows", async () => {
+    respond = async (url) => (url.startsWith(GATE) ? new Response("boom", { status: 500 }) : new Response("{}", { status: 200 }));
+    await handleContact(post({ ...junk, company: "Acme" }));
+    const held = calls.find((c) => c.url === HELD)!;
+    assert.equal(held.body.message, `Company: Acme\n\n${junk.brief}`);
+    const html = await (await handleRelease(new Request(String(held.body.releaseUrl)), false)).text();
+    assert.doesNotMatch(html, /budget|timing|undefined/);
+  });
+
+  it("refuses an answer far longer than any choice", async () => {
+    const res = await handleContact(post({ ...clean, budget: "x".repeat(61) }));
+    assert.equal(res.status, 400);
+    assert.equal(calls.length, 0);
+  });
+});
+
 describe("release", () => {
   const token = (e: object) => signReleaseToken({ company: "", ...e } as never, SECRET);
   const releasePost = (t: string) =>

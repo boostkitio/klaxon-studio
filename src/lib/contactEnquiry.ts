@@ -41,11 +41,15 @@ export const ContactSchema = z.object({
   email: z.string().email(),
   company: z.string().max(200).optional().or(z.literal("")),
   brief: z.string().min(10).max(5000),
+  // Both optional: an enquiry never fails for leaving them out.
+  budget: z.string().max(60).optional().or(z.literal("")),
+  timing: z.string().max(60).optional().or(z.literal("")),
   // Honeypot: should always be empty for real users.
   website: z.string().max(0).optional().or(z.literal("")),
 });
 
-export type Enquiry = { name: string; email: string; company: string; brief: string };
+/** Budget and timing are only present when the visitor chose one (links made before they existed have neither). */
+export type Enquiry = { name: string; email: string; company: string; brief: string; budget?: string; timing?: string };
 
 function sanitiseHeader(s: string) {
   return s.replace(/[\r\n]/g, "");
@@ -77,8 +81,13 @@ async function sendEmail(message: { to: string; subject: string; text: string; r
   if (!response.ok) throw new Error(`Resend returned ${response.status}`);
 }
 
+/** One line for each of budget and timing the visitor chose; nothing for the others. */
+function projectLines(e: Enquiry): string {
+  return (e.budget ? `Budget: ${e.budget}\n` : "") + (e.timing ? `Needed: ${e.timing}\n` : "");
+}
+
 function enquiryText(e: Enquiry): string {
-  return `Name: ${e.name}\nEmail: ${e.email}\n` + (e.company ? `Company: ${e.company}\n` : "") + `\n${e.brief}`;
+  return `Name: ${e.name}\nEmail: ${e.email}\n` + (e.company ? `Company: ${e.company}\n` : "") + projectLines(e) + `\n${e.brief}`;
 }
 
 /** The studio's email, exactly as before the gate. Throws on failure. */
@@ -236,7 +245,7 @@ async function postHeld(id: string, e: Enquiry, reasons: string[], releaseUrl: s
     siteName: "Klaxon Studio",
     form: "Contact",
     sender: { name: e.name, email: e.email },
-    message: (e.company ? `Company: ${e.company}\n\n` : "") + e.brief.slice(0, 3800),
+    message: [(e.company ? `Company: ${e.company}\n` : "") + projectLines(e), e.brief.slice(0, 3800)].filter(Boolean).join("\n"),
     reasons: reasons.slice(0, 20),
     releaseUrl,
     filterVersion: SOLICITATION_FILTER_VERSION,
@@ -278,7 +287,7 @@ export async function screen(e: Enquiry): Promise<"deliver" | "handled"> {
       name: e.name,
       email: e.email,
       message: e.brief,
-      fields: { company: e.company },
+      fields: { company: e.company, budget: e.budget, timing: e.timing },
       releaseUrl,
       siteName: "Klaxon Studio",
     },
@@ -337,6 +346,8 @@ export async function handleContact(request: Request): Promise<Response> {
   }
 
   const enquiry: Enquiry = { name: data.name, email: data.email, company: data.company ?? "", brief: data.brief };
+  if (data.budget) enquiry.budget = sanitiseHeader(data.budget);
+  if (data.timing) enquiry.timing = sanitiseHeader(data.timing);
   if ((await screen(enquiry)) === "handled") return json({ ok: true });
 
   try {
@@ -363,7 +374,8 @@ function page(title: string, body: string, status: number): Response {
 }
 
 function rows(e: Enquiry): string {
-  return `<table>${(["name", "email", "company", "brief"] as const)
+  return `<table>${(["name", "email", "company", "budget", "timing", "brief"] as const)
+    .filter((k) => e[k] !== undefined)
     .map((k) => `<tr><td style="padding:6px 12px 6px 0;vertical-align:top"><strong>${k}</strong></td><td style="white-space:pre-wrap">${escapeHtml(e[k] ?? "")}</td></tr>`)
     .join("")}</table>`;
 }
