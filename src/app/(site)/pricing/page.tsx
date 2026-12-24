@@ -1,4 +1,5 @@
 import Label from "@/components/ui/Label";
+import { ButtonLink } from "@/components/ui/Button";
 import FaqAccordion from "@/components/FaqAccordion";
 import JsonLd from "@/components/JsonLd";
 import CountUp from "@/components/CountUp";
@@ -94,6 +95,10 @@ export default function PricingPage() {
                     </div>
                   ))}
                 </div>
+                {/* mt-auto keeps the two buttons level when one card lists more. */}
+                <ButtonLink href="/contact" className="mt-auto self-start">
+                  Get a quote
+                </ButtonLink>
               </div>
             ))}
           </div>
