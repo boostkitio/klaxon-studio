@@ -23,9 +23,9 @@ export default function WorkPage() {
           breadcrumbSchema([{ name: "Work", path: "/work" }]),
         ]}
       />
-      <section className="bg-[var(--brand)] text-white pt-[clamp(64px,8vw,112px)] pb-[clamp(32px,4vw,48px)]">
+      <section className="bg-[var(--brand)] text-[var(--text-on-brand)] pt-[clamp(64px,8vw,112px)] pb-[clamp(32px,4vw,48px)]">
         <div className="max-w-[1280px] mx-auto px-[clamp(20px,5vw,48px)]">
-          <div className="mb-[clamp(20px,3vw,28px)] text-white/80">
+          <div className="mb-[clamp(20px,3vw,28px)]">
             <Label tone="on-brand">Selected work</Label>
           </div>
           <div className="grid grid-cols-1 lg:grid-cols-[auto_minmax(0,1fr)] gap-[clamp(32px,4vw,64px)] items-start">
@@ -48,7 +48,7 @@ export default function WorkPage() {
                       style={
                         active
                           ? { background: "#fff", color: "#1A1A1A", border: "1px solid #fff" }
-                          : { background: "transparent", color: "rgba(255,255,255,0.85)", border: "1px solid rgba(255,255,255,0.3)" }
+                          : { background: "transparent", color: "var(--text-on-brand)", border: "1px solid var(--text-on-brand)" }
                       }
                     >
                       {f}
@@ -57,7 +57,7 @@ export default function WorkPage() {
                 })}
               </div>
             </div>
-            <p className="min-w-0 text-[clamp(14px,1.3vw,15px)] leading-[1.6] text-white/85">
+            <p className="min-w-0 text-[clamp(14px,1.3vw,15px)] leading-[1.6]">
               This is a working selection, not the whole story. Every client relationship looks different, and some
               of our best work exists under an NDA rather than on this page. What you&apos;ll find here though spans
               automotive launches, branded content for retail and consumer brands, sports documentary, and corporate
@@ -90,10 +90,10 @@ export default function WorkPage() {
         </div>
       </section>
 
-      <section data-faq-end="1" className="bg-[var(--brand)] text-white pt-[clamp(56px,7vw,96px)] pb-[clamp(64px,8vw,112px)]">
+      <section data-faq-end="1" className="bg-[var(--brand)] text-[var(--text-on-brand)] pt-[clamp(56px,7vw,96px)] pb-[clamp(64px,8vw,112px)]">
         <div className="max-w-[1280px] mx-auto px-[clamp(20px,5vw,48px)]">
-          <h2 className="flex items-center gap-[11px] font-mono font-medium text-[11px] tracking-[0.12em] uppercase text-white mb-[clamp(24px,3vw,38px)]">
-            <span className="w-[4px] h-[1em] bg-white" />
+          <h2 className="flex items-center gap-[11px] font-mono font-medium text-[11px] tracking-[0.12em] uppercase text-[var(--text-on-brand)] mb-[clamp(24px,3vw,38px)]">
+            <span className="w-[4px] h-[1em] bg-[var(--text-on-brand)]" />
             Work FAQs
           </h2>
           <FaqAccordion items={workFaqItems} />

@@ -6,14 +6,14 @@ import { ButtonLink } from "@/components/ui/Button";
 export default function Footer() {
   return (
     <>
-      <section className="cta-footer bg-[var(--brand)] text-white pt-[clamp(72px,10vw,140px)] pb-[clamp(72px,10vw,140px)]">
+      <section className="cta-footer bg-[var(--brand)] text-[var(--text-on-brand)] pt-[clamp(72px,10vw,140px)] pb-[clamp(72px,10vw,140px)]">
         <div className="max-w-[1280px] mx-auto px-[clamp(20px,5vw,48px)] flex flex-wrap items-end justify-between gap-10">
           <h2 className="font-display font-[var(--kx-dw,700)] text-[clamp(31px,4.5vw,61px)] leading-[0.96] tracking-[-0.04em] text-white">
             Got something in mind.
             <br />
             <span className="text-[var(--neutral-950)]">Let&apos;s talk.</span>
           </h2>
-          <ButtonLink href="/contact" variant="ghost-light">
+          <ButtonLink href="/contact" variant="on-brand">
             Drop us a line
           </ButtonLink>
         </div>

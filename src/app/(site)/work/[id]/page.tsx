@@ -149,10 +149,10 @@ export default async function ProjectDetailPage({
       />
 
       {proj.faqs && (
-        <section data-faq-end="1" className="bg-[var(--brand)] text-white pt-[clamp(56px,7vw,96px)] pb-[clamp(64px,8vw,112px)]">
+        <section data-faq-end="1" className="bg-[var(--brand)] text-[var(--text-on-brand)] pt-[clamp(56px,7vw,96px)] pb-[clamp(64px,8vw,112px)]">
           <div className="max-w-[1280px] mx-auto px-[clamp(20px,5vw,48px)]">
-            <h2 className="flex items-center gap-[11px] font-mono font-medium text-[11px] tracking-[0.12em] uppercase text-white mb-[clamp(24px,3vw,38px)]">
-              <span className="w-[4px] h-[1em] bg-white" />
+            <h2 className="flex items-center gap-[11px] font-mono font-medium text-[11px] tracking-[0.12em] uppercase text-[var(--text-on-brand)] mb-[clamp(24px,3vw,38px)]">
+              <span className="w-[4px] h-[1em] bg-[var(--text-on-brand)]" />
               FAQs
             </h2>
             <FaqAccordion items={proj.faqs} />

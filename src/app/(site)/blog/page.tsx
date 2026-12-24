@@ -32,16 +32,16 @@ export default async function BlogIndexPage() {
   return (
     <main>
       <JsonLd data={breadcrumbSchema([{ name: "Blog", path: "/blog" }])} />
-      <section className="bg-[var(--brand)] text-white pt-[clamp(72px,9vw,128px)] pb-[clamp(40px,5vw,64px)]">
+      <section className="bg-[var(--brand)] text-[var(--text-on-brand)] pt-[clamp(72px,9vw,128px)] pb-[clamp(40px,5vw,64px)]">
         <div className="max-w-[1280px] mx-auto px-[clamp(20px,5vw,48px)]">
-          <span className="inline-flex items-center gap-[11px] font-mono font-medium text-[12px] tracking-[0.12em] uppercase text-white mb-[clamp(24px,3vw,34px)]">
-            <span className="w-[4px] h-[1em] bg-white" />
+          <span className="inline-flex items-center gap-[11px] font-mono font-medium text-[12px] tracking-[0.12em] uppercase text-[var(--text-on-brand)] mb-[clamp(24px,3vw,34px)]">
+            <span className="w-[4px] h-[1em] bg-[var(--text-on-brand)]" />
             The journal
           </span>
           <h1 className="font-display font-[var(--kx-dw,700)] text-[clamp(31px,4.5vw,61px)] leading-[0.97] tracking-[-0.04em] text-white">
             Loud Thinking<span className="text-white">.</span>
           </h1>
-          <p className="mt-[clamp(26px,3vw,38px)] max-w-[62ch] text-[clamp(15px,1.42vw,17px)] leading-[1.55] text-white/90">
+          <p className="mt-[clamp(26px,3vw,38px)] max-w-[62ch] text-[clamp(15px,1.42vw,17px)] leading-[1.55]">
             Honest, specific writing on the parts of video production people usually ask us about directly, budgets,
             briefs, formats, what actually happens on a shoot day. If a client question comes up often enough in a
             phone call, it usually ends up here properly answered instead.

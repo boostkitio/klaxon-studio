@@ -49,14 +49,14 @@ export default function ContactPage() {
   return (
     <main>
       {/* CORAL STATEMENT HERO */}
-      <section className="bg-[var(--brand)] text-white pt-[clamp(72px,9vw,128px)] pb-[clamp(64px,8vw,112px)]">
+      <section className="bg-[var(--brand)] text-[var(--text-on-brand)] pt-[clamp(72px,9vw,128px)] pb-[clamp(64px,8vw,112px)]">
         <div
           className="max-w-[1280px] mx-auto px-[clamp(20px,5vw,48px)] grid gap-[clamp(32px,4vw,64px)] items-end"
           style={{ gridTemplateColumns: "repeat(auto-fit,minmax(300px,1fr))" }}
         >
           <div>
-            <span className="inline-flex items-center gap-[11px] font-mono font-medium text-[12px] tracking-[0.12em] uppercase text-white mb-[clamp(28px,4vw,44px)]">
-              <span className="w-[4px] h-[1em] bg-white" />
+            <span className="inline-flex items-center gap-[11px] font-mono font-medium text-[12px] tracking-[0.12em] uppercase text-[var(--text-on-brand)] mb-[clamp(28px,4vw,44px)]">
+              <span className="w-[4px] h-[1em] bg-[var(--text-on-brand)]" />
               Get in touch
             </span>
             <h1 className="font-display font-[var(--kx-dw,700)] text-[clamp(31px,4.5vw,61px)] leading-[0.97] tracking-[-0.04em] whitespace-nowrap text-white">
@@ -66,7 +66,7 @@ export default function ContactPage() {
               </HighlightWipe>
             </h1>
           </div>
-          <p className="text-[clamp(14px,1.3vw,15px)] leading-[1.6] text-white/85 max-w-[46ch]">
+          <p className="text-[clamp(14px,1.3vw,15px)] leading-[1.6] max-w-[46ch]">
             Got a brief, a budget, or just the bones of an idea? However you reach us, we&apos;ll work out together
             what the project actually needs.
           </p>
@@ -170,11 +170,11 @@ export default function ContactPage() {
         </div>
       </section>
 
-      {/* BLACK DIRECT CHANNELS + MAP */}
-      <section data-hide-cta="1" className="bg-[var(--brand)] text-white pt-[clamp(48px,6vw,88px)] pb-[clamp(56px,7vw,104px)]">
+      {/* CORAL DIRECT CHANNELS + MAP */}
+      <section data-hide-cta="1" className="bg-[var(--brand)] text-[var(--text-on-brand)] pt-[clamp(48px,6vw,88px)] pb-[clamp(56px,7vw,104px)]">
         <div className="max-w-[1280px] mx-auto px-[clamp(20px,5vw,48px)]">
-          <span className="flex items-center gap-[11px] font-mono font-medium text-[11px] tracking-[0.12em] uppercase text-white/78 mb-[clamp(24px,3vw,38px)]">
-            <span className="w-[4px] h-[1em] bg-white" />
+          <span className="flex items-center gap-[11px] font-mono font-medium text-[11px] tracking-[0.12em] uppercase text-[var(--text-on-brand)] mb-[clamp(24px,3vw,38px)]">
+            <span className="w-[4px] h-[1em] bg-[var(--text-on-brand)]" />
             Talk to us direct
           </span>
           <div className="flex flex-wrap gap-[clamp(28px,3.5vw,56px)] items-stretch">
@@ -183,14 +183,14 @@ export default function ContactPage() {
                 .filter((r) => r.label !== "WhatsApp" && r.label !== "Social" && r.label !== "LinkedIn")
                 .map((r) => (
                   <div key={r.label} className="flex flex-col gap-1">
-                    <span className="font-mono font-medium text-[10px] tracking-[0.14em] uppercase text-white/70">
+                    <span className="font-mono font-medium text-[10px] tracking-[0.14em] uppercase">
                       {r.label}
                     </span>
                     <a
                       href={r.href}
                       target={r.target}
                       rel="noopener"
-                      className="w-fit font-body text-[clamp(15px,1.5vw,16px)] leading-[1.6] text-white no-underline hover:text-[var(--neutral-950)] transition-colors"
+                      className="w-fit font-body text-[clamp(15px,1.5vw,16px)] leading-[1.6] no-underline underline-offset-[4px] hover:underline"
                     >
                       {r.value}
                     </a>
@@ -209,7 +209,7 @@ export default function ContactPage() {
                           target={whatsapp.target}
                           rel="noopener"
                           aria-label="WhatsApp"
-                          className="inline-flex items-center justify-center text-white hover:text-[var(--neutral-950)] transition-colors"
+                          className="inline-flex items-center justify-center hover:text-white transition-colors"
                         >
                           <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="square">
                             <path d="M21 11.5a8.5 8.5 0 0 1-12.36 7.58L3 21l2.02-5.4A8.5 8.5 0 1 1 21 11.5Z" />
@@ -223,7 +223,7 @@ export default function ContactPage() {
                           target={social.target}
                           rel="noopener"
                           aria-label="Instagram"
-                          className="inline-flex items-center justify-center text-white hover:text-[var(--neutral-950)] transition-colors"
+                          className="inline-flex items-center justify-center hover:text-white transition-colors"
                         >
                           <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="square">
                             <rect x="3" y="3" width="18" height="18" />
@@ -238,7 +238,7 @@ export default function ContactPage() {
                           target={linkedin.target}
                           rel="noopener"
                           aria-label="LinkedIn"
-                          className="inline-flex items-center justify-center text-white hover:text-[var(--neutral-950)] transition-colors"
+                          className="inline-flex items-center justify-center hover:text-white transition-colors"
                         >
                           <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="square">
                             <rect x="3" y="3" width="18" height="18" />

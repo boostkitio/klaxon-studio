@@ -161,12 +161,12 @@ export default async function BlogPostPage({
         ]}
       />
       <article className="pb-[clamp(64px,8vw,112px)]">
-        <section className="bg-[var(--brand)] text-white pt-[clamp(48px,6vw,88px)] pb-[clamp(52px,6.5vw,96px)]">
+        <section className="bg-[var(--brand)] text-[var(--text-on-brand)] pt-[clamp(48px,6vw,88px)] pb-[clamp(52px,6.5vw,96px)]">
           <div className="max-w-[1080px] mx-auto px-[clamp(20px,5vw,48px)]">
             <div className="min-w-0 max-w-[62ch]">
               <Link
                 href="/blog"
-                className="inline-flex items-center gap-[9px] font-mono font-medium text-[11px] tracking-[0.12em] uppercase text-white/82 hover:text-white transition-colors mb-[clamp(26px,3.4vw,40px)]"
+                className="inline-flex items-center gap-[9px] font-mono font-medium text-[11px] tracking-[0.12em] uppercase underline-offset-[4px] hover:underline mb-[clamp(26px,3.4vw,40px)]"
               >
                 <span className="inline-flex rotate-180">
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="square">
@@ -176,9 +176,9 @@ export default async function BlogPostPage({
                 </span>
                 Loud Thinking
               </Link>
-              <span className="block font-mono font-medium text-[11px] tracking-[0.14em] uppercase text-white/75 mb-[clamp(18px,2vw,24px)]">
+              <span className="block font-mono font-medium text-[11px] tracking-[0.14em] uppercase mb-[clamp(18px,2vw,24px)]">
                 {authorIsFounder ? (
-                  <Link href="/about" className="hover:text-white transition-colors">
+                  <Link href="/about" className="underline-offset-[4px] hover:underline">
                     {post.author}
                   </Link>
                 ) : (
@@ -188,7 +188,7 @@ export default async function BlogPostPage({
               <h1 className="font-display font-[var(--kx-dw,700)] text-[clamp(31px,4.5vw,61px)] leading-[1.0] tracking-[-0.035em] text-white">
                 {post.title}
               </h1>
-              <p className="mt-[clamp(22px,2.8vw,32px)] font-display font-[var(--kx-dw,700)] text-[clamp(18px,2vw,24px)] leading-[1.28] tracking-[-0.015em] text-white">
+              <p className="mt-[clamp(22px,2.8vw,32px)] font-display font-[var(--kx-dw,700)] text-[clamp(18px,2vw,24px)] leading-[1.28] tracking-[-0.015em]">
                 {post.lead}
               </p>
             </div>
@@ -268,7 +268,7 @@ export default async function BlogPostPage({
           <div className="border-t border-[var(--border-subtle)] pt-[clamp(32px,4vw,48px)]">
             <Link
               href="/blog"
-              className="inline-flex items-center justify-center gap-[10px] px-[24px] py-[14px] bg-transparent text-[var(--brand)] border border-[var(--brand)] font-mono font-medium text-[12px] tracking-[0.12em] uppercase cursor-pointer transition-colors hover:bg-[var(--brand)] hover:text-white"
+              className="inline-flex items-center justify-center gap-[10px] px-[24px] py-[14px] bg-transparent text-[var(--text-brand)] border border-[var(--text-brand)] font-mono font-medium text-[12px] tracking-[0.12em] uppercase cursor-pointer transition-colors hover:bg-[var(--brand)] hover:text-[var(--text-on-brand)] hover:border-[var(--brand)]"
             >
               <span className="inline-flex rotate-180">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="square">

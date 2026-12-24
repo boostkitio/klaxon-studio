@@ -17,7 +17,7 @@ export default function AboutPage() {
       <JsonLd data={breadcrumbSchema([{ name: "About", path: "/about" }])} />
       <section className="bg-[var(--brand)] pt-[clamp(64px,8vw,112px)] pb-[clamp(28px,3.5vw,48px)]">
         <div className="max-w-[1280px] mx-auto px-[clamp(20px,5vw,48px)]">
-          <div className="mb-[clamp(24px,3vw,32px)] text-white">
+          <div className="mb-[clamp(24px,3vw,32px)]">
             <Label tone="on-brand">About Klaxon</Label>
           </div>
           <h1 className="font-display font-[var(--kx-dw,700)] text-[clamp(31px,4.5vw,61px)] leading-[0.97] tracking-[-0.04em] text-white">
@@ -159,12 +159,12 @@ export default function AboutPage() {
                   {!isOpen ? (
                     <>
                       <div className="absolute inset-0 z-[1] pointer-events-none bg-gradient-to-t from-black/74 to-black/4" />
-                      <div className="absolute inset-0 z-[2] pointer-events-none bg-[var(--brand)] opacity-0 group-hover:opacity-90 transition-opacity duration-200" />
+                      <div className="absolute inset-0 z-[2] pointer-events-none bg-[var(--brand)] opacity-0 group-hover:opacity-95 transition-opacity duration-200" />
                       <div className="absolute left-0 right-0 bottom-0 z-[3] p-[clamp(16px,1.6vw,22px)]">
-                        <span className="block font-display font-bold text-[clamp(16px,1.5vw,21px)] leading-none tracking-[-0.02em] text-white">
+                        <span className="block font-display font-bold text-[clamp(16px,1.5vw,21px)] leading-none tracking-[-0.02em] text-white transition-colors group-hover:text-[var(--text-on-brand)]">
                           {f.name}
                         </span>
-                        <span className="block mt-[6px] font-mono font-medium text-[9px] tracking-[0.12em] uppercase text-white/72">
+                        <span className="block mt-[6px] font-mono font-medium text-[9px] tracking-[0.12em] uppercase text-white/72 transition-colors group-hover:text-[var(--text-on-brand)]">
                           {f.role}
                         </span>
                       </div>
@@ -220,21 +220,21 @@ export default function AboutPage() {
       </section>
 
       {/* WIDER TEAM */}
-      <section className="bg-[var(--brand)] text-white py-[clamp(64px,8vw,112px)]">
+      <section className="bg-[var(--brand)] text-[var(--text-on-brand)] py-[clamp(64px,8vw,112px)]">
         <div
           className="max-w-[1280px] mx-auto px-[clamp(20px,5vw,48px)] grid gap-[clamp(40px,5vw,72px)] items-start"
           style={{ gridTemplateColumns: "repeat(auto-fit,minmax(300px,1fr))" }}
         >
           <div>
-            <span className="flex items-center gap-[11px] font-mono font-medium text-[11px] tracking-[0.12em] uppercase text-white/70">
-              <span className="w-[4px] h-[1em] bg-white" />
+            <span className="flex items-center gap-[11px] font-mono font-medium text-[11px] tracking-[0.12em] uppercase text-[var(--text-on-brand)]">
+              <span className="w-[4px] h-[1em] bg-[var(--text-on-brand)]" />
               The wider team
             </span>
             <h2 className="font-display font-[var(--kx-dw,700)] text-[clamp(23px,2.7vw,34px)] leading-[1.04] tracking-[-0.03em] mt-4 text-white">
               The team scales to meet the brief<span className="text-white">.</span>
             </h2>
           </div>
-          <div className="flex flex-col gap-[22px] text-[clamp(13px,1.26vw,14px)] leading-[1.6] text-white/85">
+          <div className="flex flex-col gap-[22px] text-[clamp(13px,1.26vw,14px)] leading-[1.6]">
             <p>
               The four founders are supported by a talented team of production specialists. From experienced camera
               crews and producers to editors, colourists, motion graphics artists and sound designers, we have the

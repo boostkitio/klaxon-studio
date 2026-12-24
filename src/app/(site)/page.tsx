@@ -158,15 +158,15 @@ export default async function Home() {
                 >
                   <ImageSlot src={`/${s.img}`} alt={s.title} sizes="(min-width: 1024px) 30vw, 50vw" />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-black/15 z-[2]" />
-                  <div className="absolute inset-0 bg-[var(--brand)] opacity-0 group-hover:opacity-90 transition-opacity duration-200 z-[3]" />
-                  <span className="relative z-10 font-mono font-medium text-[10px] tracking-[0.14em] uppercase text-[var(--brand)] group-hover:text-white transition-colors">
+                  <div className="absolute inset-0 bg-[var(--brand)] opacity-0 group-hover:opacity-95 transition-opacity duration-200 z-[3]" />
+                  <span className="relative z-10 font-mono font-medium text-[10px] tracking-[0.14em] uppercase text-[var(--brand)] group-hover:text-[var(--text-on-brand)] transition-colors">
                     {s.num}
                   </span>
                   <div className="relative z-10">
-                    <h3 className="font-display font-bold text-[20px] leading-[1.1] tracking-[-0.02em] mb-[10px] text-white">
+                    <h3 className="font-display font-bold text-[20px] leading-[1.1] tracking-[-0.02em] mb-[10px] text-white transition-colors group-hover:text-[var(--text-on-brand)]">
                       {s.title}
                     </h3>
-                    <p className="text-[13px] leading-[1.5] text-white/82">{s.desc}</p>
+                    <p className="text-[13px] leading-[1.5] text-white/82 transition-colors group-hover:text-[var(--text-on-brand)]">{s.desc}</p>
                   </div>
                 </Link>
               ))}
@@ -192,7 +192,7 @@ export default async function Home() {
       </section>
 
       {/* WORK GRID */}
-      <section className="bg-[var(--brand)] text-white py-[clamp(72px,10vw,128px)]">
+      <section className="bg-[var(--brand)] text-[var(--text-on-brand)] py-[clamp(72px,10vw,128px)]">
         <div className="max-w-[1280px] mx-auto px-[clamp(20px,5vw,48px)]">
           <div className="flex flex-wrap items-end justify-between gap-6 mb-[clamp(40px,5vw,64px)]">
             <div>
@@ -203,7 +203,7 @@ export default async function Home() {
                 Selected projects<span className="text-white">.</span>
               </h2>
             </div>
-            <ArrowLink href="/work" className="text-white hover:text-[var(--neutral-950)]">
+            <ArrowLink href="/work" className="text-[var(--text-on-brand)] hover:text-[var(--neutral-950)] hover:underline underline-offset-[4px]">
               View all projects
             </ArrowLink>
           </div>

@@ -39,7 +39,7 @@ body {
 
 ::selection {
   background: var(--brand);
-  color: #fff;
+  color: var(--text-on-brand);
 }
 
 /* Explicit @layer block (not @import ... layer(), which this bundler

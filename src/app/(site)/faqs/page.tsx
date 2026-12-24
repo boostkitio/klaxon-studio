@@ -36,11 +36,11 @@ export default function FaqsPage() {
         </div>
       </section>
 
-      <section data-faq-end="1" className="bg-[var(--brand)] text-white pt-[clamp(48px,6vw,80px)] pb-[clamp(64px,8vw,112px)]">
+      <section data-faq-end="1" className="bg-[var(--brand)] text-[var(--text-on-brand)] pt-[clamp(48px,6vw,80px)] pb-[clamp(64px,8vw,112px)]">
         <div className="max-w-[1280px] mx-auto px-[clamp(20px,5vw,48px)] flex flex-col gap-[clamp(44px,5.5vw,72px)]">
           {faqsData.sections.map((grp) => (
             <div key={grp.heading}>
-              <h2 className="block font-mono font-medium text-[11px] tracking-[0.14em] uppercase text-white/78 mb-[clamp(14px,1.6vw,20px)]">
+              <h2 className="block font-mono font-medium text-[11px] tracking-[0.14em] uppercase mb-[clamp(14px,1.6vw,20px)]">
                 {grp.heading}
               </h2>
               <FaqAccordion items={grp.qas} />

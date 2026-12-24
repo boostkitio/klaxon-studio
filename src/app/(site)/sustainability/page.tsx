@@ -13,10 +13,10 @@ export const metadata = ogFor(
 export default function SustainabilityPage() {
   return (
     <main>
-      <section className="bg-[var(--brand)] text-white pt-[clamp(72px,9vw,128px)] pb-[clamp(64px,8vw,112px)]">
+      <section className="bg-[var(--brand)] text-[var(--text-on-brand)] pt-[clamp(72px,9vw,128px)] pb-[clamp(64px,8vw,112px)]">
         <div className="max-w-[1280px] mx-auto px-[clamp(20px,5vw,48px)]">
-          <span className="inline-flex items-center gap-[11px] font-mono font-medium text-[12px] tracking-[0.12em] uppercase text-white mb-[clamp(28px,4vw,44px)]">
-            <span className="w-[4px] h-[1em] bg-white" />
+          <span className="inline-flex items-center gap-[11px] font-mono font-medium text-[12px] tracking-[0.12em] uppercase text-[var(--text-on-brand)] mb-[clamp(28px,4vw,44px)]">
+            <span className="w-[4px] h-[1em] bg-[var(--text-on-brand)]" />
             Sustainability
           </span>
           <h1 className="font-display font-[var(--kx-dw,700)] text-[clamp(31px,4.5vw,61px)] leading-[0.96] tracking-[-0.04em] max-w-[18ch] text-white">
@@ -104,7 +104,7 @@ export default function SustainabilityPage() {
             <a
               href="/assets/Klaxon-Studio-Environmental-Policy.pdf"
               download="Klaxon-Studio-Environmental-Policy.pdf"
-              className="inline-flex items-center justify-center gap-[10px] px-[26px] py-[15px] bg-[var(--brand)] text-white border border-[var(--brand)] font-mono font-medium text-[12px] tracking-[0.1em] uppercase no-underline whitespace-nowrap transition-colors hover:bg-[#DA3F30]"
+              className="inline-flex items-center justify-center gap-[10px] px-[26px] py-[15px] bg-[var(--brand)] text-[var(--text-on-brand)] border border-[var(--brand)] font-mono font-medium text-[12px] tracking-[0.1em] uppercase no-underline whitespace-nowrap transition-colors hover:bg-white hover:text-[var(--text-brand)]"
             >
               Download Environmental Policy
             </a>

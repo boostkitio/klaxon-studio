@@ -1,19 +1,23 @@
 import Link from "next/link";
 import type { ReactNode, ButtonHTMLAttributes } from "react";
 
-type Variant = "primary" | "ghost-light" | "ghost-dark" | "ghost-brand" | "light";
+type Variant = "primary" | "ghost-light" | "ghost-dark" | "ghost-brand" | "light" | "on-brand";
 
+// On coral, small text is ink (5.0:1): white is only 3.5:1. Coral text on white or
+// the page grey is the darker --text-brand for the same reason.
 const variantClasses: Record<Variant, string> = {
   primary:
-    "bg-[var(--brand)] text-white border border-[var(--brand)] hover:bg-white hover:text-[var(--brand)] hover:border-[var(--brand)]",
+    "bg-[var(--brand)] text-[var(--text-on-brand)] border border-[var(--brand)] hover:bg-white hover:text-[var(--text-brand)] hover:border-[var(--brand)]",
   "ghost-light":
-    "bg-transparent text-white border border-white hover:bg-white hover:text-[var(--brand)]",
+    "bg-transparent text-white border border-white hover:bg-white hover:text-[var(--text-brand)]",
   "ghost-dark":
     "bg-transparent text-[var(--text-primary)] border border-[var(--border-strong)] hover:bg-[var(--brand)] hover:text-[var(--neutral-950)] hover:border-[var(--brand)]",
   "ghost-brand":
-    "bg-transparent text-[var(--brand)] border border-[var(--brand)] hover:bg-[var(--brand)] hover:text-white hover:border-[var(--brand)]",
+    "bg-transparent text-[var(--text-brand)] border border-[var(--text-brand)] hover:bg-[var(--brand)] hover:text-[var(--text-on-brand)] hover:border-[var(--brand)]",
   light:
-    "bg-white text-[var(--brand)] border border-white hover:bg-[var(--brand)] hover:text-white hover:border-[var(--brand)]",
+    "bg-white text-[var(--text-brand)] border border-white hover:bg-[var(--brand)] hover:text-[var(--text-on-brand)] hover:border-[var(--brand)]",
+  "on-brand":
+    "bg-transparent text-[var(--text-on-brand)] border border-[var(--text-on-brand)] hover:bg-white hover:border-white",
 };
 
 const baseClasses =

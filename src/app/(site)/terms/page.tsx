@@ -10,16 +10,16 @@ export const metadata = ogFor(
 export default function TermsPage() {
   return (
     <main>
-      <section className="bg-[var(--brand)] text-white pt-[clamp(72px,9vw,128px)] pb-[clamp(56px,7vw,96px)]">
+      <section className="bg-[var(--brand)] text-[var(--text-on-brand)] pt-[clamp(72px,9vw,128px)] pb-[clamp(56px,7vw,96px)]">
         <div className="max-w-[1280px] mx-auto px-[clamp(20px,5vw,48px)]">
-          <span className="inline-flex items-center gap-[11px] font-mono font-medium text-[12px] tracking-[0.12em] uppercase text-white mb-[clamp(28px,4vw,44px)]">
-            <span className="w-[4px] h-[1em] bg-white" />
+          <span className="inline-flex items-center gap-[11px] font-mono font-medium text-[12px] tracking-[0.12em] uppercase text-[var(--text-on-brand)] mb-[clamp(28px,4vw,44px)]">
+            <span className="w-[4px] h-[1em] bg-[var(--text-on-brand)]" />
             Terms of Engagement
           </span>
           <h1 className="font-display font-[var(--kx-dw,700)] text-[clamp(31px,4.5vw,61px)] leading-[0.98] tracking-[-0.04em] max-w-[20ch] text-white">
             It&apos;s boring but important; both for you and us
           </h1>
-          <span className="block mt-[clamp(28px,3.4vw,42px)] font-mono font-medium text-[11px] tracking-[0.14em] uppercase text-white/82">
+          <span className="block mt-[clamp(28px,3.4vw,42px)] font-mono font-medium text-[11px] tracking-[0.14em] uppercase">
             {termsData.updated}
           </span>
         </div>

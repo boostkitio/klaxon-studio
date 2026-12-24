@@ -24,11 +24,11 @@ export default function FaqAccordion({ items }: { items: Faq[] }) {
   const id = useId();
 
   return (
-    <div className="w-full flex flex-col border-t border-white/26">
+    <div className="w-full flex flex-col border-t border-[var(--text-on-brand)]/30">
       {items.map((qa, i) => {
         const isOpen = open === i;
         return (
-          <div key={qa.q} className="border-b border-white/26 transition-colors" style={{ background: isOpen ? "#ECEBE9" : "transparent" }}>
+          <div key={qa.q} className="border-b border-[var(--text-on-brand)]/30 transition-colors" style={{ background: isOpen ? "#ECEBE9" : "transparent" }}>
             <h3 className="m-0">
               <button
                 type="button"

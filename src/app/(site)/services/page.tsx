@@ -15,7 +15,7 @@ function CtaTile({ href, label }: { href: string; label: string }) {
       href={href}
       className="group relative aspect-square overflow-hidden bg-[var(--brand)] flex flex-col justify-end p-[clamp(13px,1.5vw,17px)]"
     >
-      <span className="font-display font-bold text-[clamp(18px,1.9vw,23px)] leading-[1.15] tracking-[-0.025em] text-white">
+      <span className="font-display font-bold text-[clamp(18px,1.9vw,23px)] leading-[1.15] tracking-[-0.025em] text-[var(--text-on-brand)]">
         {label}
       </span>
       <svg
@@ -26,7 +26,7 @@ function CtaTile({ href, label }: { href: string; label: string }) {
         stroke="currentColor"
         strokeWidth="1.75"
         strokeLinecap="square"
-        className="absolute top-[clamp(13px,1.5vw,17px)] right-[clamp(13px,1.5vw,17px)] text-white transition-transform duration-200 group-hover:translate-x-1 group-hover:-translate-y-1"
+        className="absolute top-[clamp(13px,1.5vw,17px)] right-[clamp(13px,1.5vw,17px)] text-[var(--text-on-brand)] transition-transform duration-200 group-hover:translate-x-1 group-hover:-translate-y-1"
       >
         <path d="M7 17L17 7" />
         <path d="M8 7h9v9" />
@@ -48,12 +48,12 @@ function ServiceTileGrid({ items, trailingTile }: { items: ServiceDetail[]; trai
     >
       <ImageSlot src={`/${s.img}`} alt={s.title} objectPosition={s.imgPosition} sizes="(min-width: 768px) 25vw, 50vw" />
       <div className="absolute inset-0 z-[1] bg-gradient-to-t from-black/74 to-black/12 pointer-events-none" />
-      <div className="absolute inset-0 z-[2] bg-[var(--brand)] opacity-0 group-hover:opacity-86 transition-opacity duration-200 pointer-events-none" />
+      <div className="absolute inset-0 z-[2] bg-[var(--brand)] opacity-0 group-hover:opacity-95 transition-opacity duration-200 pointer-events-none" />
       <div className="absolute inset-0 z-[3] p-[clamp(13px,1.5vw,17px)] flex flex-col justify-end text-left">
         <div className="grid grid-rows-[0fr] group-hover:grid-rows-[1fr] opacity-0 group-hover:opacity-100 transition-all duration-300 overflow-hidden">
-          <p className="overflow-hidden m-0 mb-[9px] text-[14px] leading-[1.45] text-white">{s.desc}</p>
+          <p className="overflow-hidden m-0 mb-[9px] text-[14px] leading-[1.45] text-[var(--text-on-brand)]">{s.desc}</p>
         </div>
-        <span className="font-display font-bold text-[clamp(18px,1.9vw,23px)] leading-[1.12] tracking-[-0.025em] text-white">
+        <span className="font-display font-bold text-[clamp(18px,1.9vw,23px)] leading-[1.12] tracking-[-0.025em] text-white transition-colors group-hover:text-[var(--text-on-brand)]">
           {s.title}
         </span>
       </div>
@@ -87,7 +87,7 @@ function ServiceTileGrid({ items, trailingTile }: { items: ServiceDetail[]; trai
             <button
               onClick={() => setExpanded((v) => !v)}
               aria-expanded={expanded}
-              className="inline-flex items-center justify-center gap-[10px] px-[22px] py-[13px] bg-transparent text-[var(--brand)] border border-[var(--brand)] font-mono font-medium text-[12px] tracking-[0.12em] uppercase whitespace-nowrap cursor-pointer transition-colors hover:bg-[var(--brand)] hover:text-white"
+              className="inline-flex items-center justify-center gap-[10px] px-[22px] py-[13px] bg-transparent text-[var(--text-brand)] border border-[var(--text-brand)] font-mono font-medium text-[12px] tracking-[0.12em] uppercase whitespace-nowrap cursor-pointer transition-colors hover:bg-[var(--brand)] hover:text-[var(--text-on-brand)] hover:border-[var(--brand)]"
             >
               {expanded ? "See less" : "See more"}
               <svg
@@ -120,20 +120,20 @@ export default function ServicesPage() {
           breadcrumbSchema([{ name: "Services", path: "/services" }]),
         ]}
       />
-      <section className="bg-[var(--brand)] text-white pt-[clamp(64px,8vw,112px)] pb-[clamp(40px,5vw,64px)]">
+      <section className="bg-[var(--brand)] text-[var(--text-on-brand)] pt-[clamp(64px,8vw,112px)] pb-[clamp(40px,5vw,64px)]">
         <div
           className="max-w-[1280px] mx-auto px-[clamp(20px,5vw,48px)] grid gap-[clamp(32px,4vw,64px)] items-end"
           style={{ gridTemplateColumns: "repeat(auto-fit,minmax(300px,1fr))" }}
         >
           <div>
-            <div className="mb-[clamp(20px,3vw,28px)] text-white/80">
+            <div className="mb-[clamp(20px,3vw,28px)]">
               <Label tone="on-brand">Services &amp; skills</Label>
             </div>
             <h1 className="font-display font-[var(--kx-dw,700)] text-[clamp(31px,4.5vw,61px)] leading-[0.98] tracking-[-0.04em] text-white">
               Everything, or just the bit you need<span className="text-white">.</span>
             </h1>
           </div>
-          <p className="text-[clamp(14px,1.3vw,15px)] leading-[1.6] text-white/85 max-w-[46ch]">
+          <p className="text-[clamp(14px,1.3vw,15px)] leading-[1.6] max-w-[46ch]">
             From the first idea to the final deliverable, we do it all. End-to-end or just the bit you need, we fit
             around you, not the other way around. Either way, we&apos;re in. Take a look at what we offer, or just
             get in touch. We&apos;re good at figuring out what a project needs.
@@ -172,10 +172,10 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      <section data-faq-end="1" className="bg-[var(--brand)] text-white pt-[clamp(56px,7vw,96px)] pb-[clamp(64px,8vw,112px)]">
+      <section data-faq-end="1" className="bg-[var(--brand)] text-[var(--text-on-brand)] pt-[clamp(56px,7vw,96px)] pb-[clamp(64px,8vw,112px)]">
         <div className="max-w-[1280px] mx-auto px-[clamp(20px,5vw,48px)]">
-          <h2 className="flex items-center gap-[11px] font-mono font-medium text-[11px] tracking-[0.12em] uppercase text-white mb-[clamp(24px,3vw,38px)]">
-            <span className="w-[4px] h-[1em] bg-white" />
+          <h2 className="flex items-center gap-[11px] font-mono font-medium text-[11px] tracking-[0.12em] uppercase text-[var(--text-on-brand)] mb-[clamp(24px,3vw,38px)]">
+            <span className="w-[4px] h-[1em] bg-[var(--text-on-brand)]" />
             Services FAQs
           </h2>
           <FaqAccordion items={servicesFaqItems} />
