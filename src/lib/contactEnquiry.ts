@@ -12,7 +12,7 @@
 //   never to the studio.
 // When the gate cannot answer within 3 seconds the local filter decides
 // (rules only). A local hold is posted to the Held enquiries page and emailed
-// to Matt with a signed release link; only if both fail is it delivered.
+// to Matt with an encrypted release link; only if both fail is it delivered.
 
 import { z } from "zod";
 // @ts-expect-error: node --test needs the .ts extension (tsc does not allow it here)
@@ -26,7 +26,7 @@ export const SITE_ORIGIN = "https://klaxon.studio";
 export const RELEASE_PATH = "/api/contact/release";
 /** Held notices and owner tests go here and nowhere else. */
 export const MATT = "matt@boostkit.io";
-const RELEASE_TTL_MS = 30 * 24 * 60 * 60 * 1000;
+export const RELEASE_TTL_MS = 30 * 24 * 60 * 60 * 1000;
 
 /** Klaxon's real briefs talk about websites, Meta and Google ads, so hold words are off (the softer filter). */
 export const KLAXON_SITE = {
@@ -109,6 +109,15 @@ export async function sendMattNotice(e: Enquiry, args: { test: boolean; reasons:
 }
 
 /* --------------------------------------------------------- release links */
+// The link carries the enquiry itself. It is encrypted (AES-256-GCM), because web
+// addresses end up in logs and browser history and the enquiry must not be readable
+// there. GCM also refuses a changed link. Links made before 24 Dec 2026 were signed
+// (HMAC-SHA256) but readable; they still open until their own 30 days run out.
+
+/** Marks an encrypted token. Old signed tokens have two parts and no marker. */
+const ENCRYPTED = "v2";
+const IV_BYTES = 12;
+const RELEASE_SITE = "klaxon";
 
 function b64url(bytes: Uint8Array): string {
   let binary = "";
@@ -116,15 +125,66 @@ function b64url(bytes: Uint8Array): string {
   return btoa(binary).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
 }
 
-function fromB64url(text: string): Uint8Array {
-  const binary = atob(text.replace(/-/g, "+").replace(/_/g, "/"));
-  return Uint8Array.from(binary, (c) => c.charCodeAt(0));
+/** Strict: only the exact text b64url would write is accepted. */
+function fromB64url(text: string): ArrayBuffer | null {
+  try {
+    const binary = atob(text.replace(/-/g, "+").replace(/_/g, "/") + "=".repeat((4 - (text.length % 4)) % 4));
+    const buffer = new ArrayBuffer(binary.length);
+    const bytes = new Uint8Array(buffer);
+    for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+    return b64url(bytes) === text ? buffer : null;
+  } catch {
+    return null;
+  }
 }
 
+/** The encryption key: derived from the release secret, separate from the one that signed old links. */
+async function encryptionKey(secret: string): Promise<CryptoKey> {
+  const encoder = new TextEncoder();
+  const material = await crypto.subtle.importKey("raw", encoder.encode(secret), "HKDF", false, ["deriveKey"]);
+  return crypto.subtle.deriveKey(
+    { name: "HKDF", hash: "SHA-256", salt: new ArrayBuffer(0), info: encoder.encode(`${RELEASE_SITE}:held-release:aes-256-gcm:v2`) },
+    material,
+    { name: "AES-GCM", length: 256 },
+    false,
+    ["encrypt", "decrypt"]
+  );
+}
+
+/** New links: `v2.<iv>.<encrypted payload>`. Returns the payload JSON, or null. */
+async function openEncrypted(parts: string[], secret: string): Promise<string | null> {
+  const iv = fromB64url(parts[1]);
+  const sealed = fromB64url(parts[2]);
+  if (!iv || iv.byteLength !== IV_BYTES || !sealed) return null;
+  try {
+    return new TextDecoder().decode(await crypto.subtle.decrypt({ name: "AES-GCM", iv }, await encryptionKey(secret), sealed));
+  } catch {
+    return null;
+  }
+}
+
+/** Links from before 24 Dec 2026: `<payload>.<signature>`. Returns the payload JSON, or null. */
+async function openSigned(parts: string[], secret: string): Promise<string | null> {
+  if (!parts[0] || !parts[1]) return null;
+  if (!timingSafeEqual(await hmac(secret, parts[0]), parts[1])) return null;
+  const payload = fromB64url(parts[0]);
+  return payload ? new TextDecoder().decode(payload) : null;
+}
+
+/** Checks old signed links only; new links are encrypted, never signed this way. */
 async function hmac(secret: string, text: string): Promise<string> {
   const encoder = new TextEncoder();
   const key = await crypto.subtle.importKey("raw", encoder.encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
   return b64url(new Uint8Array(await crypto.subtle.sign("HMAC", key, encoder.encode(text))));
+}
+
+function timingSafeEqual(a: string, b: string): boolean {
+  const left = new TextEncoder().encode(a);
+  const right = new TextEncoder().encode(b);
+  const length = Math.max(left.length, right.length, 1);
+  let mismatch = left.length === right.length ? 0 : 1;
+  for (let i = 0; i < length; i++) mismatch |= (left[i] ?? 0) ^ (right[i] ?? 0);
+  return mismatch === 0;
 }
 
 export function releaseSecret(): string | null {
@@ -132,9 +192,12 @@ export function releaseSecret(): string | null {
   return secret.length >= 16 ? secret : null;
 }
 
+/** Makes the token for a new link. Named for the old signed format; it now encrypts. */
 export async function signReleaseToken(e: Enquiry, secret: string, now = Date.now()): Promise<string> {
-  const payload = b64url(new TextEncoder().encode(JSON.stringify({ v: 1, site: "klaxon", exp: now + RELEASE_TTL_MS, e })));
-  return `${payload}.${await hmac(secret, payload)}`;
+  const payload = JSON.stringify({ v: 1, site: RELEASE_SITE, exp: now + RELEASE_TTL_MS, e });
+  const iv = crypto.getRandomValues(new Uint8Array(IV_BYTES));
+  const sealed = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, await encryptionKey(secret), new TextEncoder().encode(payload));
+  return `${ENCRYPTED}.${b64url(iv)}.${b64url(new Uint8Array(sealed))}`;
 }
 
 export async function verifyReleaseToken(
@@ -142,12 +205,14 @@ export async function verifyReleaseToken(
   secret: string,
   now = Date.now()
 ): Promise<{ status: "valid" | "expired"; enquiry: Enquiry } | { status: "invalid" }> {
-  const [payload, signature] = token.split(".");
-  if (!payload || !signature) return { status: "invalid" };
-  if ((await hmac(secret, payload)) !== signature) return { status: "invalid" };
+  const parts = token.split(".");
+  let text: string | null = null;
+  if (parts.length === 3 && parts[0] === ENCRYPTED) text = await openEncrypted(parts, secret);
+  else if (parts.length === 2) text = await openSigned(parts, secret);
+  if (!text) return { status: "invalid" };
   try {
-    const data = JSON.parse(new TextDecoder().decode(fromB64url(payload))) as { site?: string; exp?: number; e?: Enquiry };
-    if (data.site !== "klaxon" || typeof data.exp !== "number" || !data.e) return { status: "invalid" };
+    const data = JSON.parse(text) as { site?: string; exp?: number; e?: Enquiry };
+    if (data.site !== RELEASE_SITE || typeof data.exp !== "number" || !data.e) return { status: "invalid" };
     return { status: data.exp <= now ? "expired" : "valid", enquiry: data.e };
   } catch {
     return { status: "invalid" };

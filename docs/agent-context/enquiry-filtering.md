@@ -10,7 +10,7 @@ straight to the studio by Resend with only a honeypot and a rate limit.
    `C:\dev\projects\_HOME\shared-code\solicitation\`): a signed request to
    `crm.boostkit.io/leads/gate/klaxon-studio` (address derived from
    `HELD_ENQUIRIES_URL`, signed with `HELD_ENQUIRIES_SECRET`) carrying the
-   enquiry and a signed release link. The platform runs the shared filter (rules,
+   enquiry and an encrypted release link. The platform runs the shared filter (rules,
    bot-shape checks and Jev) and answers:
    - **deliver:** emailed to `CONTACT_TO_EMAIL` by Resend, exactly as before;
    - **hold:** already listed on the Held enquiries page
@@ -30,7 +30,10 @@ known pitchers, bot shapes and Jev's junk and pitch verdicts are still held.
 ## Release
 
 `/api/contact/release?token=...`: GET shows a confirmation page and sends nothing;
-POST (its button, or the Held page's Release) emails the studio. Links last 30 days.
+POST (its button, or the Held page's Release) emails the studio. Links last 30 days. The enquiry
+inside the link is encrypted (AES-256-GCM, key derived from `SOLICITATION_RELEASE_SECRET`), so it
+cannot be read in logs or browser history. Links made before 24 December 2026 were only signed;
+they still open until their own 30 days end.
 
 ## Variables (Vercel, Production and Preview)
 
@@ -41,6 +44,6 @@ gate in an emergency.
 
 ## Tests
 
-`npm test` runs the three shared `node:test` suites and
+`npm test` runs the three shared `node:test` suites,
 `src/lib/contactEnquiry.test.ts` (the gate's answers, a gate timeout, owner tests,
-release). The shared files are never edited here: change them in `_HOME` and re-copy.
+release) and `src/lib/releaseLink.test.ts` (the encrypted link, and old signed links). The shared files are never edited here: change them in `_HOME` and re-copy.
