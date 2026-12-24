@@ -129,9 +129,6 @@ export default function LondonPage() {
               </svg>
               Play the showreel
             </ButtonLink>
-            <ButtonLink href="/work" variant="ghost-light">
-              See the work
-            </ButtonLink>
             <ButtonLink href="/contact" variant="primary">
               Drop us a line
             </ButtonLink>

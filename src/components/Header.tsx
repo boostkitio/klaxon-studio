@@ -4,8 +4,9 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import Logo from "@/components/Logo";
-import { navItems, moreLinks } from "@/lib/content";
+import { navItems, moreLinks, contactRows } from "@/lib/content";
 
+const phone = contactRows.find((r) => r.label === "Phone");
 const pill = "px-[7px] py-[3px]";
 
 export default function Header() {
@@ -114,7 +115,7 @@ export default function Header() {
             <Logo variant="coral" height={64} className="h-[42px] w-auto lg:h-[64px]" priority={!isHome} />
           </Link>
 
-          <div className="justify-self-end inline-flex items-center gap-[clamp(10px,2vw,26px)]">
+          <div className="justify-self-end inline-flex items-center lg:gap-[clamp(10px,2vw,26px)]">
             <Link
               href="/blog"
               className="hidden lg:inline-flex items-center font-mono font-medium text-[11px] tracking-[0.12em] uppercase hover:text-[var(--brand)] transition-colors whitespace-nowrap"
@@ -167,6 +168,18 @@ export default function Header() {
             >
               Drop us a line
             </Link>
+
+            {phone && (
+              <a
+                href={phone.href}
+                aria-label={`Call Klaxon Studio on ${phone.value}`}
+                className="lg:hidden inline-flex items-center justify-center w-[44px] h-[44px] text-inherit"
+              >
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="square" strokeLinejoin="round">
+                  <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z" />
+                </svg>
+              </a>
+            )}
 
             <button
               ref={menuButtonRef}

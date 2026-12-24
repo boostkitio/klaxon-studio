@@ -103,9 +103,6 @@ export default async function Home() {
               </svg>
               Play the showreel
             </ButtonLink>
-            <ButtonLink href="/work" variant="ghost-light">
-              See the work
-            </ButtonLink>
             <ButtonLink href="/contact" variant="primary">
               Start a project
             </ButtonLink>
