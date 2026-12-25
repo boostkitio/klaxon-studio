@@ -16,7 +16,7 @@ const sections: { heading: string; items: string[] }[] = [
   {
     heading: "What data we collect",
     items: [
-      "Contact form: when you send us an enquiry through this website we collect your name, email address, company name (if provided) and the message you write. We use this information solely to respond to your enquiry and to discuss your project with you.",
+      "Contact form: when you send us an enquiry through this website we collect your name, email address, company name (if provided), rough budget and when you need the work (if you choose them) and the message you write. We use this information solely to respond to your enquiry and to discuss your project with you.",
       "Email and phone: if you contact us directly by email, phone or WhatsApp, we hold the correspondence and contact details you share with us for as long as needed to deal with your enquiry and any work that follows.",
       "Analytics: we use privacy-friendly, cookieless analytics (Vercel Web Analytics) to understand how the site is used - pages visited, referrers, country, and device type. This data is aggregated and anonymised; it does not identify you and no advertising or cross-site tracking profiles are built.",
     ],
@@ -69,7 +69,7 @@ export default function PrivacyPolicyPage() {
             Your data, handled properly
           </h1>
           <span className="block mt-[clamp(28px,3.4vw,42px)] font-mono font-medium text-[11px] tracking-[0.14em] uppercase">
-            Last updated July 2026
+            Last updated December 2026
           </span>
         </div>
       </section>
