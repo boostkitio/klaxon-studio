@@ -282,17 +282,12 @@ export function blogPostingSchema(post: {
   title: string;
   description: string;
   slug: string;
-  publishedAt: string;
-  /** Sanity's _updatedAt. Ignored when it predates publishedAt (back-dated posts). */
+  /** Sanity's _updatedAt, the real edit time. Left out of the markup when missing. */
   updatedAt?: string;
   author?: string;
   imageUrl?: string;
 }): Json {
   const url = `${SITE_URL}/blog/${post.slug}`;
-  const modified =
-    post.updatedAt && new Date(post.updatedAt) > new Date(post.publishedAt)
-      ? post.updatedAt
-      : post.publishedAt;
   return {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
@@ -300,8 +295,9 @@ export function blogPostingSchema(post: {
     description: post.description,
     url,
     mainEntityOfPage: { "@type": "WebPage", "@id": url },
-    datePublished: post.publishedAt,
-    dateModified: modified,
+    // No datePublished: the dates held in Sanity are not reliable publishing dates.
+    // See docs/agent-context/decisions.md, 2026-12-28.
+    ...(post.updatedAt ? { dateModified: post.updatedAt } : {}),
     author: authorFor(post.author),
     publisher: { "@id": BUSINESS_ID },
     isPartOf: { "@id": WEBSITE_ID },

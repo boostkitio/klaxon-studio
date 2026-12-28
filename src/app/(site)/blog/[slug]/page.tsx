@@ -19,7 +19,6 @@ type Post = {
   _id: string;
   title: string;
   slug: string;
-  publishedAt: string;
   updatedAt?: string;
   author?: string;
   metaDesc: string;
@@ -147,7 +146,6 @@ export default async function BlogPostPage({
             title: cleanTitle,
             description: stegaClean(post.metaDesc) || stegaClean(post.lead),
             slug: stegaClean(post.slug),
-            publishedAt: stegaClean(post.publishedAt),
             updatedAt: post.updatedAt,
             author: stegaClean(post.author) || undefined,
             imageUrl: post.mainImage

@@ -18,7 +18,6 @@ export const POST_QUERY = defineQuery(`
     _id,
     title,
     "slug": slug.current,
-    publishedAt,
     "updatedAt": _updatedAt,
     author,
     metaDesc,

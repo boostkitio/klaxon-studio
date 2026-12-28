@@ -21,3 +21,14 @@ Do not store credentials or private client/commercial notes.
   `underline` class).
 - The sitemap includes a video entry per case study. Next writes sitemap values
   verbatim, so `src/app/sitemap.ts` XML-escapes them.
+
+## 2026-12-28: no publishing date on blog posts
+
+- Blog posts give Google no `datePublished`. Twelve of the dates in Sanity were
+  typed into the July 2026 import script with no source, and the Historic
+  England post was not live on the date it carries. `dateModified` stays,
+  because it is Sanity's real edit time; it is left out if there is none.
+- `publishedAt` stays in Sanity only as the hidden order of `/blog`. Do not show
+  it or give it to search engines.
+- `datePublished` can come back in `blogPostingSchema()` once Klaxon gives the
+  real publishing dates and they are in Sanity.
