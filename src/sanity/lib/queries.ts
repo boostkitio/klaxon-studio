@@ -19,6 +19,7 @@ export const POST_QUERY = defineQuery(`
     title,
     "slug": slug.current,
     "updatedAt": _updatedAt,
+    "rev": _rev,
     author,
     metaDesc,
     lead,
@@ -28,7 +29,7 @@ export const POST_QUERY = defineQuery(`
 `);
 
 export const POST_SLUGS_QUERY = defineQuery(`
-  *[_type == "post" && defined(slug.current)]{ "slug": slug.current, "updatedAt": _updatedAt }
+  *[_type == "post" && defined(slug.current)]{ "slug": slug.current, "updatedAt": _updatedAt, "rev": _rev }
 `);
 
 export const CLIENT_LOGOS_QUERY = defineQuery(`

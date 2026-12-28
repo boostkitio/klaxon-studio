@@ -5,6 +5,7 @@ import { muxThumbnail } from "@/lib/mux";
 import { vimeoPlayerUrl } from "@/lib/schema";
 import { SEO_TITLES, SEO_DESCRIPTIONS } from "@/lib/service-seo";
 import { pageHashes } from "@/lib/page-hashes";
+import { postEditTime } from "@/lib/post-edit-times";
 import sitemapDates from "@/lib/sitemap-dates.json";
 import { client } from "@/sanity/lib/client";
 import { POST_SLUGS_QUERY } from "@/sanity/lib/queries";
@@ -69,7 +70,7 @@ const videoFor = (proj: Project) => {
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const blogPosts = await client
     .withConfig({ useCdn: false, stega: false })
-    .fetch<{ slug: string; updatedAt: string }[]>(
+    .fetch<{ slug: string; updatedAt: string; rev: string }[]>(
       POST_SLUGS_QUERY,
       {},
       { token: process.env.SANITY_API_READ_TOKEN, perspective: "published" }
@@ -111,7 +112,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     })),
     ...blogPosts.map((b) => ({
       url: `${SITE_URL}/blog/${b.slug}`,
-      lastModified: b.updatedAt,
+      lastModified: postEditTime(b),
       changeFrequency: "yearly" as const,
       priority: 0.5,
     })),

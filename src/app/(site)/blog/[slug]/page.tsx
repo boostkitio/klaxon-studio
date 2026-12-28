@@ -6,6 +6,7 @@ import { stegaClean } from "next-sanity";
 import ImageSlot from "@/components/ImageSlot";
 import JsonLd from "@/components/JsonLd";
 import { blogPostingSchema, breadcrumbSchema } from "@/lib/schema";
+import { postEditTime } from "@/lib/post-edit-times";
 import { servicesForPost, relatedPostSlugsForPost } from "@/lib/related";
 import { founders } from "@/lib/content";
 import { ogFor, SITE_URL } from "@/lib/site";
@@ -20,6 +21,7 @@ type Post = {
   title: string;
   slug: string;
   updatedAt?: string;
+  rev?: string;
   author?: string;
   metaDesc: string;
   lead: string;
@@ -146,7 +148,7 @@ export default async function BlogPostPage({
             title: cleanTitle,
             description: stegaClean(post.metaDesc) || stegaClean(post.lead),
             slug: stegaClean(post.slug),
-            updatedAt: post.updatedAt,
+            updatedAt: postEditTime({ slug, rev: post.rev, updatedAt: post.updatedAt }),
             author: stegaClean(post.author) || undefined,
             imageUrl: post.mainImage
               ? urlFor(post.mainImage).width(1200).height(630).url()

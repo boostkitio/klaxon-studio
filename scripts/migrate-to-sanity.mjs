@@ -14,19 +14,22 @@ import path from "node:path";
 
 const client = getCliClient({ apiVersion: "2026-02-01" });
 
+// These dates have no source: they only set the order of /blog. The script first
+// gave each post a named author too, also with no source; the names were removed
+// on 28 December 2026. See docs/agent-context/decisions.md.
 const POST_META = {
-  "how-to-brief-a-video-production-company": { publishedAt: "2025-07-15", author: "Matt Hill" },
-  "how-much-does-video-production-cost": { publishedAt: "2025-08-15", author: "Charlie Fox" },
-  "how-long-should-a-brand-film-be": { publishedAt: "2025-09-15", author: "Matt Hill" },
-  "what-is-branded-content": { publishedAt: "2025-10-15", author: "Jake Kirby" },
-  "animation-vs-live-action-explainer-video": { publishedAt: "2025-11-15", author: "James England" },
-  "why-your-corporate-video-isnt-working": { publishedAt: "2025-12-15", author: "Matt Hill" },
-  "why-most-b2b-video-is-forgettable": { publishedAt: "2026-01-15", author: "Jake Kirby" },
-  "the-case-for-the-brand-documentary": { publishedAt: "2026-02-15", author: "Jake Kirby" },
-  "what-makes-a-great-podcast": { publishedAt: "2026-03-15", author: "James England" },
-  "what-happens-on-a-shoot-day": { publishedAt: "2026-04-15", author: "Charlie Fox" },
-  "video-for-the-health-sector": { publishedAt: "2026-05-15", author: "Matt Hill" },
-  "how-to-build-a-video-content-strategy": { publishedAt: "2026-06-15", author: "Charlie Fox" },
+  "how-to-brief-a-video-production-company": { publishedAt: "2025-07-15" },
+  "how-much-does-video-production-cost": { publishedAt: "2025-08-15" },
+  "how-long-should-a-brand-film-be": { publishedAt: "2025-09-15" },
+  "what-is-branded-content": { publishedAt: "2025-10-15" },
+  "animation-vs-live-action-explainer-video": { publishedAt: "2025-11-15" },
+  "why-your-corporate-video-isnt-working": { publishedAt: "2025-12-15" },
+  "why-most-b2b-video-is-forgettable": { publishedAt: "2026-01-15" },
+  "the-case-for-the-brand-documentary": { publishedAt: "2026-02-15" },
+  "what-makes-a-great-podcast": { publishedAt: "2026-03-15" },
+  "what-happens-on-a-shoot-day": { publishedAt: "2026-04-15" },
+  "video-for-the-health-sector": { publishedAt: "2026-05-15" },
+  "how-to-build-a-video-content-strategy": { publishedAt: "2026-06-15" },
 };
 
 // ── Load the hard-coded content ──
@@ -87,7 +90,6 @@ for (const post of blogPosts) {
     title: post.title,
     slug: { _type: "slug", current: post.slug },
     publishedAt: meta.publishedAt,
-    author: meta.author,
     metaDesc: post.metaDesc,
     lead: post.lead,
     ...(mainImage ? { mainImage } : {}),

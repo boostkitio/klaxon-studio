@@ -32,3 +32,14 @@ Do not store credentials or private client/commercial notes.
   it or give it to search engines.
 - `datePublished` can come back in `blogPostingSchema()` once Klaxon gives the
   real publishing dates and they are in Sanity.
+
+## 2026-12-28: "The Klaxon team" as author of the 12 imported posts
+
+- The July 2026 import script gave 12 posts a named author with no source. Matt
+  approved putting "The Klaxon team" back. The author field is now empty in
+  Sanity for those 12, which makes the page show "The Klaxon team" and the
+  structured data point to the business record. Name a person only when Klaxon
+  says who wrote the post.
+- That change moved the 12 edit times in Sanity to 28 December 2026.
+  `src/lib/post-edit-times.ts` keeps the earlier times for the sitemap and
+  `dateModified` until a post is next edited.
