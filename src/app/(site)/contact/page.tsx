@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { Button } from "@/components/ui/Button";
+import { SubmitButton } from "@/components/ui/SubmitButton";
 import { HighlightWipe } from "@/components/ScrollHighlight";
 import { contactRows, budgetBands, timingOptions } from "@/lib/content";
 import { gaEvent } from "@/lib/analytics";
@@ -119,7 +119,7 @@ export default function ContactPage() {
         <div className="max-w-[1280px] mx-auto px-[clamp(20px,5vw,48px)]">
           {/* The length and email limits mirror ContactSchema in lib/contactEnquiry.ts,
               so the browser explains a short answer instead of the API refusing it. */}
-          <form onSubmit={onSubmit} className="w-full flex flex-col gap-[clamp(26px,3vw,38px)]">
+          <form method="post" onSubmit={onSubmit} className="w-full flex flex-col gap-[clamp(26px,3vw,38px)]">
             <div className="grid gap-[clamp(26px,3vw,38px)]" style={{ gridTemplateColumns: "repeat(auto-fit,minmax(180px,1fr))" }}>
               <div className="flex flex-col gap-[10px]">
                 <label htmlFor="name" className="font-mono font-medium text-[10px] tracking-[0.14em] uppercase text-[var(--text-muted)]">
@@ -192,14 +192,13 @@ export default function ContactPage() {
               <input id="website" name="website" type="text" tabIndex={-1} autoComplete="off" />
             </div>
             <div className="flex flex-wrap items-center gap-[18px] mt-1">
-              <Button
-                type="submit"
+              <SubmitButton
                 variant="primary"
-                disabled={state === "sending" || state === "sent"}
-                className="disabled:opacity-60"
+                busy={state === "sending" || state === "sent"}
+                className="data-busy:opacity-60"
               >
                 {state === "sending" ? "Sending…" : state === "sent" ? "Sent, thank you" : "Send it over"}
-              </Button>
+              </SubmitButton>
               <span
                 role="status"
                 className="font-mono font-medium text-[10px] tracking-[0.12em] uppercase text-[var(--text-muted)]"

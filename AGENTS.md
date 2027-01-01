@@ -1,3 +1,5 @@
+- Every form has `method="post"` and its button is `SubmitButton` (`src/components/ui/SubmitButton.tsx`), which is off until React has taken over the page and looks the same meanwhile: pressed sooner, the browser sends the form itself and puts what was typed in the web address. `src/components/earlyPress.test.mjs` checks every form in the code.
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 # This is NOT the Next.js you know
