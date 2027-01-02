@@ -19,6 +19,7 @@ const sections: { heading: string; items: string[] }[] = [
       "Contact form: when you send us an enquiry through this website we collect your name, email address, company name (if provided), rough budget and when you need the work (if you choose them) and the message you write. We use this information solely to respond to your enquiry and to discuss your project with you.",
       "Email and phone: if you contact us directly by email, phone or WhatsApp, we hold the correspondence and contact details you share with us for as long as needed to deal with your enquiry and any work that follows.",
       "Analytics: we use privacy-friendly, cookieless analytics (Vercel Web Analytics) to understand how the site is used - pages visited, referrers, country, and device type. This data is aggregated and anonymised; it does not identify you and no advertising or cross-site tracking profiles are built.",
+      "Google Analytics: if you accept analytics cookies, we also use Google Analytics to see how people find and use the site, and when someone sends our contact form or presses a phone, email or WhatsApp link. It does not load unless you accept.",
     ],
   },
   {
@@ -31,7 +32,9 @@ const sections: { heading: string; items: string[] }[] = [
   {
     heading: "Cookies",
     items: [
-      "This site does not set advertising or tracking cookies. Our analytics are cookieless.",
+      "This site does not set advertising cookies. If you accept analytics cookies, Google Analytics sets cookies with names starting _ga, which last for up to two years. If you decline, or have not answered, it sets none.",
+      "Your answer is remembered in your browser. To change it, use Cookie settings at the bottom of any page. If you change it to decline, Google Analytics stops and its cookies are deleted.",
+      "Our contact page shows a Google map. It loads from Google when you get near it, which can be as soon as the page opens, whether or not you accept analytics cookies.",
       "Embedded content on some pages - Vimeo video players and Google Maps - may set their own cookies when you interact with it. That content behaves exactly as if you had visited vimeo.com or google.com directly, and those services' own privacy policies apply to it.",
     ],
   },
@@ -69,7 +72,7 @@ export default function PrivacyPolicyPage() {
             Your data, handled properly
           </h1>
           <span className="block mt-[clamp(28px,3.4vw,42px)] font-mono font-medium text-[11px] tracking-[0.14em] uppercase">
-            Last updated December 2026
+            Last updated January 2027
           </span>
         </div>
       </section>

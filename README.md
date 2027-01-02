@@ -12,7 +12,7 @@ The Klaxon Studio website — a Next.js App Router site deployed on Vercel, serv
 | Content | Sanity — blog posts and the homepage client-logo marquee only |
 | Video | Mux (hero and work-grid loops), Vimeo (showreel and case-study player) |
 | Email | Resend, behind `/api/contact` |
-| Analytics | GA4 via `@next/third-parties`, plus Vercel Analytics |
+| Analytics | Vercel Analytics (no cookies), plus GA4 only after a yes in the cookie notice (`src/lib/analytics.ts`) |
 
 Most page copy is **not** in the CMS: it lives in `src/lib/content.ts`. Only the blog
 and the client logos come from Sanity.

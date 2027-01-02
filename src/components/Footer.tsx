@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Logo from "@/components/Logo";
 import { CurrentYear } from "@/components/CurrentYear";
+import { CookieSettingsButton } from "@/components/CookieNotice";
 import { footerCols, legalLinks } from "@/lib/content";
 import { ButtonLink } from "@/components/ui/Button";
 
@@ -103,6 +104,7 @@ export default function Footer() {
                   {link.label}
                 </Link>
               ))}
+              <CookieSettingsButton className="uppercase cursor-pointer hover:text-white/70 transition-colors" />
               <span>
                 Website by{" "}
                 <a

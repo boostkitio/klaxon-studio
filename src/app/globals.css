@@ -67,6 +67,18 @@ body {
   display: none;
 }
 
+/* While the cookie notice is open (components/CookieNotice.tsx): room at the
+   end of the page so the last of the footer can be read above it, and whatever
+   the keyboard reaches stops above it. */
+html:has([data-cookie-notice]) {
+  scroll-padding-bottom: 7rem;
+}
+html:has([data-cookie-notice]) footer::after {
+  content: "";
+  display: block;
+  height: 6rem;
+}
+
 @keyframes kx-marquee {
   from {
     transform: translateX(0);
